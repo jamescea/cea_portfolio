@@ -1,26 +1,21 @@
 import { skillGroups } from '../data/content'
 import { Reveal, SectionLabel, Sparkle, WavyRings, Zigzag } from './ui/graphics'
 
-// band = header strip colour; text on every band is ≥24px display type or a cream chip (WCAG AA)
+// band = the category's printed label; text on every band is ≥24px display type (WCAG AA large text).
+// dots = colour of the halftone shading that runs into each row from the right.
 const tones = {
-  red: { band: 'bg-red text-cream', shadow: 'hover:shadow-[8px_8px_0_0_var(--color-red)]' },
-  mustard: { band: 'bg-mustard text-ink', shadow: 'hover:shadow-[8px_8px_0_0_var(--color-mustard)]' },
-  cobalt: { band: 'bg-cobalt text-cream', shadow: 'hover:shadow-[8px_8px_0_0_var(--color-cobalt)]' },
-  orange: { band: 'bg-orange text-ink', shadow: 'hover:shadow-[8px_8px_0_0_var(--color-orange)]' },
-  cream: { band: 'bg-paper text-ink', shadow: 'hover:shadow-[8px_8px_0_0_var(--color-paper)]' },
+  red: { band: 'bg-red text-cream', dots: 'text-red' },
+  mustard: { band: 'bg-mustard text-ink', dots: 'text-mustard' },
+  cobalt: { band: 'bg-cobalt text-cream', dots: 'text-cobalt' },
+  orange: { band: 'bg-orange text-ink', dots: 'text-orange' },
+  cream: { band: 'bg-paper text-ink', dots: 'text-cream' },
 }
 
-// Bento placement on large screens — composed rather than uniform
-const span = {
-  programming: 'lg:col-span-2',
-  frontend: 'lg:col-span-2 lg:row-span-2',
-  backend: 'lg:col-span-2',
-  mobile: 'lg:col-span-2',
-  tools: 'lg:col-span-2',
-  database: 'lg:col-span-1',
-  deployment: 'sm:col-span-2 lg:col-span-3',
-}
-
+/*
+ * Skills — a printed ledger of the stack, one row per layer: the category's label on
+ * the left, the tools set in big type on the right. Its one comic device is the
+ * halftone shading each row carries (stronger on hover).
+ */
 export default function Skills() {
   const total = skillGroups.reduce((n, g) => n + g.items.length, 0)
   return (
@@ -62,41 +57,44 @@ export default function Skills() {
             </div>
           </div>
 
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4 lg:gap-6">
+          <ol className="border-b-[3px] border-cream lg:col-span-8">
             {skillGroups.map((g, i) => {
               const t = tones[g.tone]
-              const big = g.key === 'frontend'
               return (
                 <Reveal
                   as="li"
                   key={g.key}
-                  delay={0.05 * i}
-                  className={`group flex flex-col border-[3px] border-cream bg-ink transition-[transform,box-shadow] duration-200 hover:-translate-x-1 hover:-translate-y-1 ${t.shadow} ${span[g.key]}`}
+                  delay={0.04 * i}
+                  y={20}
+                  className="group relative grid gap-4 overflow-hidden border-t-[3px] border-cream py-6 sm:grid-cols-[13.5rem_1fr] sm:items-center sm:gap-8"
                 >
-                  <div className={`flex items-center justify-between gap-3 border-b-[3px] border-cream px-4 py-2 ${t.band}`}>
-                    <h3 className="font-display text-2xl tracking-wider uppercase">{g.title}</h3>
-                    <span className="bg-cream px-1.5 py-0.5 font-mono text-[0.68rem] font-bold text-ink" aria-hidden="true">
+                  <span
+                    className={`halftone-fade pointer-events-none absolute inset-y-0 right-0 w-2/5 rotate-180 opacity-30 transition-opacity duration-300 group-hover:opacity-70 ${t.dots}`}
+                    aria-hidden="true"
+                  />
+                  <div className="relative flex items-center gap-3">
+                    <span className="font-mono text-xs font-bold text-cream/70" aria-hidden="true">
                       No.0{i + 1}
                     </span>
+                    <h3 className={`border-[3px] border-cream px-3 py-0.5 font-display text-2xl tracking-wider uppercase ${t.band}`}>{g.title}</h3>
                   </div>
-                  <ul className={`flex flex-1 flex-col justify-center px-4 py-4 ${big ? 'gap-3 lg:py-8' : 'gap-1.5'}`}>
-                    {g.items.map((s) => (
-                      <li
-                        key={s}
-                        className={`flex items-baseline gap-3 font-display tracking-wide uppercase ${
-                          g.lead === s ? 'text-5xl leading-none text-mustard lg:text-6xl' : big ? 'text-3xl lg:text-[2.6rem] lg:leading-[1.05]' : 'text-2xl'
-                        }`}
-                      >
-                        <span className="h-2 w-2 shrink-0 translate-y-[-0.3em] rounded-full bg-current opacity-40 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                  {g.note && <p className="border-t-2 border-dashed border-cream/25 px-4 py-3 text-sm leading-snug text-cream/80">{g.note}</p>}
+                  <div className="relative">
+                    <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+                      {g.items.map((s) => (
+                        <li
+                          key={s}
+                          className={`font-display tracking-wide uppercase ${g.lead === s ? 'text-6xl leading-none text-mustard sm:text-7xl' : 'text-3xl leading-tight sm:text-4xl'}`}
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                    {g.note && <p className="mt-2 max-w-md text-sm leading-snug text-cream/80">{g.note}</p>}
+                  </div>
                 </Reveal>
               )
             })}
-          </ul>
+          </ol>
         </div>
       </div>
     </section>

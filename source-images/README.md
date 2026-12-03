@@ -34,7 +34,7 @@ Backgrounds were removed locally with BiRefNet-portrait. Hair edges were then cl
 | `leannies-kiosk-thumbs` | IMG_2089 | Case file 4 · Result (once `resolved: true`) | selfie un-mirrored | not needed |
 | `flozad-crew` | IMG_2083 | "On site at Leannie's." | selfie un-mirrored | **needed** |
 
-**Consent.** A photo with anyone besides James has `"needsConsent": true` in `src/data/images.json`. It isn't rendered, and the build deletes its files from `dist/`, so it isn't deployed either. Once the people in it say yes, change it to `false` and rebuild. Re-running the export keeps whatever `images.json` says.
+**Consent.** A photo with anyone besides James has `"needsConsent": true` in `src/data/images.json`. It isn't rendered, and the build deletes its files from `dist/`, so it isn't deployed either. Its files are git-ignored too (see `.gitignore`). Once the people in it say yes, change it to `false`, delete its line in `.gitignore`, and rebuild. Re-running the export keeps whatever `images.json` says.
 
 Not exported: IMG_1819/1820 (signed document), IMG_1815/1816/2063 (filler) and the rest of the set (similar shots of the same scenes). Add one by giving it an entry in the `FLOZAD` list.
 

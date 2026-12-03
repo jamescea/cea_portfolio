@@ -2,11 +2,12 @@ import { ArrowDown } from 'lucide-react'
 import { experience } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
-import { Caption, Reveal, SectionLabel, SpeechBubble } from './ui/graphics'
+import { Caption, Reveal, SectionLabel, SpeechBubble, SpeedLines, Starburst } from './ui/graphics'
 
 /*
- * Experience — FLOZAD, told as a comic page: panels on newsprint with gutters,
- * narration captions, speech bubbles and a four-panel bug-fix case file.
+ * Experience — FLOZAD, told as a comic page: panels on newsprint with gutters (a few
+ * tilted, one pair split by a slanted gutter), narration captions, speech bubbles and
+ * a four-panel bug-fix case file. The page itself is the section's comic device.
  * All copy and facts live in content.js (experience). Photo slots render only
  * when their image exists and isn't waiting on consent (images.json).
  */
@@ -21,6 +22,24 @@ function Panel({ className = '', bg = 'bg-cream', delay, children, ...rest }) {
   return (
     <Reveal variant="pop" delay={delay} className={`relative overflow-hidden border-[3px] border-ink ${bg} ${className}`} {...rest}>
       {children}
+    </Reveal>
+  )
+}
+
+/**
+ * A panel with one slanted side from md up, cut with clip-path. The ink frame is an
+ * outer box showing around a clipped inner box, so the 3px rule follows the slant.
+ * Used as a pair (right + left) with the left one pulled under the gutter, so the
+ * slanted gutter stays the same width all the way down.
+ */
+const SLANT = {
+  right: 'md:[clip-path:polygon(0_0,100%_0,calc(100%_-_3rem)_100%,0_100%)]',
+  left: 'md:[clip-path:polygon(3rem_0,100%_0,100%_100%,0_100%)]',
+}
+function SlantPanel({ side, className = '', innerClassName = '', bg = 'bg-cream', delay, children }) {
+  return (
+    <Reveal variant="pop" delay={delay} className={`relative bg-ink p-[3px] ${SLANT[side]} ${className}`}>
+      <div className={`relative h-full overflow-hidden ${bg} ${SLANT[side]} ${innerClassName}`}>{children}</div>
     </Reveal>
   )
 }
@@ -90,10 +109,15 @@ export default function Experience() {
         {/* Cover line */}
         <Reveal className="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="w-fit border-[3px] border-ink bg-red-ink px-3 py-1 font-mono text-xs font-bold tracking-[0.25em] text-cream uppercase">Special issue</p>
-            <h2 id="experience-title" className="mt-4 font-display text-[clamp(3.2rem,11vw,8rem)] leading-[0.86] uppercase">
-              Full-stack at {x.company}.
-            </h2>
+            <p className="w-fit border-[3px] border-ink bg-red-ink px-3 py-1 font-mono text-xs font-bold tracking-[0.25em] text-cream uppercase">
+              Special issue: {x.company}
+            </p>
+            <div className="relative mt-4">
+              <SpeedLines className="pointer-events-none absolute top-[4%] bottom-[4%] -left-[45vw] w-[calc(45vw+95%)] text-ink/15" />
+              <h2 id="experience-title" className="relative font-display text-[clamp(3.2rem,11vw,8rem)] leading-[0.86] uppercase">
+                Full-stack at {x.company}.
+              </h2>
+            </div>
           </div>
           <p className="max-w-sm text-lg leading-relaxed text-ink-soft md:text-right">
             {experience.intro}
@@ -103,7 +127,7 @@ export default function Experience() {
         {/* ── The comic page ── */}
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
           {/* Opener */}
-          <Panel bg={opener ? 'bg-ink' : 'bg-cobalt'} className={`md:col-span-5 ${opener ? 'aspect-[4/5]' : 'min-h-[300px]'}`}>
+          <Panel bg={opener ? 'bg-ink' : 'bg-cobalt'} className={`-rotate-1 md:col-span-5 md:-rotate-[1.5deg] ${opener ? 'aspect-[4/5]' : 'min-h-[300px]'}`}>
             {opener ? (
               <PanelPhoto slot="opener" sizes="(min-width: 768px) 40vw, 92vw" />
             ) : (
@@ -116,7 +140,7 @@ export default function Experience() {
           </Panel>
 
           {/* The role */}
-          <Panel delay={0.08} className="flex flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-7">
+          <Panel delay={0.08} className="shade flex flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-7">
             <div>
               <p className="font-mono text-xs font-bold tracking-[0.25em] text-red-ink uppercase">The role</p>
               <p className="mt-2 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.92] uppercase">{x.role}</p>
@@ -151,7 +175,7 @@ export default function Experience() {
           {/* ───────── Part 1: SamaOne ───────── */}
           <StoryHeader story={s} />
 
-          <Panel className="p-6 sm:p-7 md:col-span-5">
+          <Panel className="shade p-6 sm:p-7 md:col-span-5">
             <Caption>The brief</Caption>
             <p className="mt-4 leading-relaxed">{s.brief}</p>
             <table className="mt-5 w-full border-collapse text-left text-sm">
@@ -176,7 +200,7 @@ export default function Experience() {
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">{s.registration}</p>
           </Panel>
 
-          <Panel delay={0.08} className="flex flex-col md:col-span-7 md:row-span-2">
+          <Panel delay={0.08} className="shade flex flex-col md:col-span-7 md:row-span-2">
             <div className="border-b-[3px] border-ink bg-ink px-6 py-5 text-cream sm:px-7">
               <Caption tone="cream">My part</Caption>
               <p className="mt-3 font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-[0.95] uppercase">{s.build}</p>
@@ -203,7 +227,7 @@ export default function Experience() {
           </Panel>
 
           {desk && (
-            <Panel className="aspect-[4/3] md:col-span-5 md:aspect-auto md:min-h-[320px]">
+            <Panel className="aspect-[4/3] rotate-1 md:col-span-5 md:aspect-auto md:min-h-[320px]">
               <PanelPhoto slot="desk" sizes="(min-width: 1280px) 500px, (min-width: 768px) 40vw, 92vw" />
               <Caption className="absolute top-3 left-3">{s.deskCaption}</Caption>
             </Panel>
@@ -218,17 +242,24 @@ export default function Experience() {
           {/* ───────── Part 2: Leannie's POS ───────── */}
           <StoryHeader story={l} />
 
-          {storefront && (
-            <Panel className="aspect-[4/3] md:col-span-7 md:aspect-auto md:min-h-[380px]">
-              <PanelPhoto slot="storefront" sizes="(min-width: 768px) 60vw, 92vw" />
-              <Caption className="absolute top-3 left-3">{l.establishing}</Caption>
+          {storefront ? (
+            <>
+              <SlantPanel side="right" className="aspect-[4/3] md:col-span-7 md:aspect-auto md:min-h-[380px]">
+                <PanelPhoto slot="storefront" sizes="(min-width: 768px) 60vw, 92vw" />
+                <Caption className="absolute top-3 left-3">{l.establishing}</Caption>
+              </SlantPanel>
+              <SlantPanel side="left" delay={0.08} className="md:col-span-5 md:-ml-12" innerClassName="flex flex-col justify-center gap-5 p-6 sm:p-8 md:pl-16">
+                <p className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1] uppercase">{l.role}</p>
+                <Chips items={l.tech} label="Leannie’s POS stack" />
+              </SlantPanel>
+            </>
+          ) : (
+            <Panel delay={0.08} className="flex flex-col justify-center gap-5 p-6 sm:p-8 md:col-span-12">
+              <Caption>{l.establishing}</Caption>
+              <p className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1] uppercase">{l.role}</p>
+              <Chips items={l.tech} label="Leannie’s POS stack" />
             </Panel>
           )}
-          <Panel delay={0.08} className={`flex flex-col justify-center gap-5 p-6 sm:p-8 ${storefront ? 'md:col-span-5' : 'md:col-span-12'}`}>
-            {!storefront && <Caption>{l.establishing}</Caption>}
-            <p className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1] uppercase">{l.role}</p>
-            <Chips items={l.tech} label="Leannie’s POS stack" />
-          </Panel>
         </div>
 
         {/* ── Case file: a four-panel strip ── */}
@@ -241,7 +272,7 @@ export default function Experience() {
 
           <ol className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
             {/* 1 · Problem */}
-            <Panel as="li" className="flex flex-col">
+            <Panel as="li" className="flex -rotate-1 flex-col">
               {photoFor('problem') && (
                 <div className="relative aspect-[4/3] border-b-[3px] border-ink">
                   <PanelPhoto slot="problem" sizes="(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 92vw" />
@@ -255,7 +286,7 @@ export default function Experience() {
             </Panel>
 
             {/* 2 · Investigation */}
-            <Panel as="li" delay={0.08} className="flex flex-col">
+            <Panel as="li" delay={0.08} className={`flex flex-col ${photoFor('investigation') ? '' : 'shade'}`}>
               {photoFor('investigation') && (
                 <div className="relative aspect-[4/3] border-b-[3px] border-ink">
                   <PanelPhoto slot="investigation" sizes="(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 92vw" />
@@ -269,7 +300,7 @@ export default function Experience() {
             </Panel>
 
             {/* 3 · The fix / what I worked on */}
-            <Panel as="li" delay={0.16} className="flex flex-col gap-4 p-5">
+            <Panel as="li" delay={0.16} className="shade flex flex-col gap-4 p-5">
               <Caption tone="ink" className="text-base">3 · {cf.resolved ? 'The fix' : 'What I worked on'}</Caption>
               <Caption>{cf.work.caption}</Caption>
               <ul className="space-y-3 text-[0.95rem] leading-relaxed">
@@ -283,7 +314,16 @@ export default function Experience() {
             </Panel>
 
             {/* 4 · Result (only says "fixed" once content.js says resolved: true) */}
-            <Panel as="li" delay={0.24} className="flex flex-col">
+            <Panel as="li" delay={0.24} className="flex rotate-1 flex-col">
+              {/* the section's one sound effect — only once the fix is confirmed */}
+              {cf.resolved === true && (
+                <div className="absolute top-2 right-2 z-[3] rotate-[10deg]" aria-hidden="true">
+                  <Starburst points={14} fill="var(--color-mustard)" className="wobble-hover h-28 w-28">
+                    <span className="block font-comic text-xl leading-none">Bug</span>
+                    <span className="block font-comic text-xl leading-none">squashed!</span>
+                  </Starburst>
+                </div>
+              )}
               {photoFor(resultSlot) && (
                 <div className="relative aspect-[4/3] border-b-[3px] border-ink">
                   <PanelPhoto slot={resultSlot} sizes="(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 92vw" />

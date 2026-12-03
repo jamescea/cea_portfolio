@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, m, useScroll } from 'motion/react'
+import { m, useScroll } from 'motion/react'
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 import { profile } from '../data/content'
 import Picture from './ui/Picture'
 import { useScrollFx } from './ui/useScrollFx'
-import { Reveal, SectionLabel, Starburst, WavyRings } from './ui/graphics'
+import { AvailabilityBurst, Reveal, SectionLabel, Starburst, WavyRings } from './ui/graphics'
 
 const FULLBODY_MASK = '/images/cutouts/fullbody-mask.webp'
 
@@ -61,16 +61,22 @@ export default function Contact() {
         <div className="pb-6 lg:col-span-8 lg:pb-28">
           <SectionLabel no="07" className="text-mustard">Contact</SectionLabel>
 
-          <Reveal>
+          <Reveal className="mt-8 flex items-start justify-between gap-3">
             <h2
               id="contact-title"
-              className="mt-8 font-display text-[clamp(4.6rem,20vw,13rem)] leading-[0.88] text-cream uppercase"
+              className="font-display text-[clamp(4.6rem,20vw,13rem)] leading-[0.88] text-cream uppercase"
               style={{ WebkitTextStroke: '3px var(--color-ink)', paintOrder: 'stroke fill', textShadow: '0.045em 0.045em 0 var(--color-ink)' }}
             >
               Let’s
               <br />
               talk.
             </h2>
+            <AvailabilityBurst
+              tone="mustard"
+              label={profile.status.label}
+              availability={profile.status.availability}
+              className="mt-1 h-36 w-36 shrink-0 -rotate-[8deg] sm:h-40 sm:w-40 lg:mt-6 lg:mr-[4%] lg:h-48 lg:w-48"
+            />
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 font-serif text-3xl italic sm:text-4xl">Let’s make something great.</p>
@@ -86,6 +92,15 @@ export default function Contact() {
                 href={`mailto:${profile.email}`}
                 className="group flex flex-1 items-center gap-4 p-5 transition-colors hover:bg-mustard sm:p-6"
               >
+                {/* POW! pops out of the corner while the email link is hovered or focused */}
+                <div
+                  className="pointer-events-none absolute -top-12 right-2 z-[3] scale-0 -rotate-[24deg] transition-[scale,rotate] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:scale-100 group-hover:rotate-[8deg] group-focus-visible:scale-100 group-focus-visible:rotate-[8deg] motion-reduce:transition-none sm:-top-14 sm:-right-8"
+                  aria-hidden="true"
+                >
+                  <Starburst points={12} fill="var(--color-mustard)" className="h-24 w-24 sm:h-28 sm:w-28">
+                    <span className="font-comic text-3xl leading-none text-ink">Pow!</span>
+                  </Starburst>
+                </div>
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-red text-cream">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -104,22 +119,6 @@ export default function Contact() {
                 {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                 {copied ? 'Copied' : 'Copy'}
               </button>
-              <AnimatePresence>
-                {copied && (
-                  <m.div
-                    initial={{ scale: 0, rotate: -30, opacity: 0 }}
-                    animate={{ scale: 1, rotate: 8, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-                    className="pointer-events-none absolute -top-14 right-0 z-[3] sm:-top-16 sm:-right-8"
-                    aria-hidden="true"
-                  >
-                    <Starburst points={14} fill="var(--color-mustard)" className="h-28 w-28">
-                      <span className="font-comic text-3xl leading-none text-ink">Got it!</span>
-                    </Starburst>
-                  </m.div>
-                )}
-              </AnimatePresence>
             </div>
             <p className="sr-only" aria-live="polite">{copied ? 'Email address copied to clipboard' : ''}</p>
           </Reveal>

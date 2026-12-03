@@ -5,7 +5,7 @@ import { profile, ticker } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
 import { useScrollFx } from './ui/useScrollFx'
-import { GroovyFlower, Marquee, PopButton, SectionLabel, Sparkle, Starburst } from './ui/graphics'
+import { AvailabilityBurst, GroovyFlower, Marquee, PopButton, SectionLabel, Sparkle } from './ui/graphics'
 
 const MASK = '/images/cutouts/profile-mask.webp'
 const RATIO = `${manifest.profile.w} / ${manifest.profile.h}`
@@ -144,13 +144,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Class-of sticker */}
-          <div className="enter-pop absolute right-0 bottom-[16%] z-[4] transition-[rotate,scale] duration-300 [--d:1.2s] [--from:0] hover:scale-105 hover:rotate-12 lg:-right-4 lg:bottom-[22%]">
-            <Starburst points={18} fill="var(--color-red-ink)" className="h-28 w-28 rotate-12 sm:h-32 sm:w-32">
-              <span className="block font-mono text-[0.6rem] font-bold tracking-widest text-cream uppercase">BSIT · MWA</span>
-              <span className="block font-display text-2xl leading-none text-cream uppercase sm:text-3xl">Class</span>
-              <span className="block font-display text-2xl leading-none text-mustard uppercase sm:text-3xl">of '27</span>
-            </Starburst>
+          {/* Availability sticker — wording comes from profile.status in content.js */}
+          <div className="enter-pop absolute right-0 bottom-[14%] z-[4] [--d:1.2s] [--from:0] lg:-right-4 lg:bottom-[20%]">
+            <AvailabilityBurst label={profile.status.label} availability={profile.status.availability} className="h-36 w-36 rotate-[10deg] sm:h-40 sm:w-40 lg:h-48 lg:w-48" />
           </div>
         </div>
       </div>

@@ -112,10 +112,12 @@ function TaskFlow() {
               )}
             </m.div>
 
-            <Starburst aria-hidden="true" points={14} fill="var(--color-mustard)" className="absolute -bottom-10 -left-3 z-[2] h-28 w-28 -rotate-12 sm:h-32 sm:w-32 lg:-bottom-12">
-              <span className="block font-comic text-2xl leading-none tracking-wide sm:text-3xl">Full</span>
-              <span className="block font-comic text-2xl leading-none tracking-wide sm:text-3xl">Stack!</span>
-            </Starburst>
+            {/* the section's one sound effect: TaskFlow is live */}
+            <div className="absolute -bottom-10 -left-3 z-[2] -rotate-12 lg:-bottom-12" aria-hidden="true">
+              <Starburst points={14} fill="var(--color-mustard)" className="wobble-hover h-32 w-32 sm:h-36 sm:w-36">
+                <span className="block font-comic text-xl leading-none tracking-wide sm:text-2xl">Shipped!</span>
+              </Starburst>
+            </div>
           </div>
 
           {/* Caption panel */}

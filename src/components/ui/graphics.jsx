@@ -6,12 +6,17 @@ import { useInView } from 'motion/react'
    no stock illustrations.
    ════════════════════════════════════════════════════════════════════ */
 
-/** Spiky comic "POW" burst. Children are centred on top. */
-export function Starburst({ points = 16, fill = 'var(--color-mustard)', stroke = 'var(--color-ink)', className = '', children, inner = 0.74, strokeWidth = 3, ...rest }) {
+// Hand-tuned irregularity for jagged bursts. Fixed numbers (not Math.random) so the
+// prerendered SVG and the hydrated one are identical.
+const JAG = [1, 0.87, 0.97, 0.83, 1, 0.92, 0.86, 0.99, 0.9, 0.95, 0.82, 0.98, 0.89, 0.94, 0.85]
+
+/** Spiky comic "POW" burst. Children are centred on top. `jagged` makes the spikes uneven, like a hand-cut sticker. */
+export function Starburst({ points = 16, fill = 'var(--color-mustard)', stroke = 'var(--color-ink)', className = '', children, inner = 0.74, strokeWidth = 3, jagged = false, ...rest }) {
   const pts = []
   for (let i = 0; i < points * 2; i++) {
-    const r = i % 2 === 0 ? 50 : 50 * inner
-    const a = (Math.PI * i) / points - Math.PI / 2
+    const k = jagged ? JAG[(i * 7 + 3) % JAG.length] : 1
+    const r = i % 2 === 0 ? 50 * k : 50 * inner * (jagged ? 0.86 + (1 - k) * 0.9 : 1)
+    const a = (Math.PI * i) / points - Math.PI / 2 + (jagged ? (JAG[(i * 5 + 1) % JAG.length] - 0.91) * (Math.PI / points) : 0)
     pts.push(`${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`)
   }
   return (
@@ -21,6 +26,45 @@ export function Starburst({ points = 16, fill = 'var(--color-mustard)', stroke =
       </svg>
       <div className="relative text-center">{children}</div>
     </div>
+  )
+}
+
+/**
+ * "OPEN FOR WORK — AVAILABLE NOW!" sticker. Words come from profile.status, stay real
+ * text, and the sticker wobbles once on hover (no motion under reduced-motion).
+ */
+// Size it with h-36 w-36 sm:h-40 sm:w-40 lg:h-48 lg:w-48 — the lettering steps up at the same breakpoints.
+export function AvailabilityBurst({ label, availability, tone = 'red', className = '' }) {
+  const t =
+    tone === 'red'
+      ? { fill: 'var(--color-red-ink)', small: 'text-cream', big: 'text-cream' }
+      : { fill: 'var(--color-mustard)', small: 'text-ink', big: 'text-ink' }
+  return (
+    <Starburst jagged points={15} inner={0.8} fill={t.fill} className={`wobble-hover ${className}`}>
+      <span className={`block font-mono text-[0.58rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase sm:text-[0.62rem] lg:text-[0.74rem] ${t.small}`}>
+        {label}
+      </span>
+      <span className="sr-only"> — </span>
+      <span className={`mx-auto mt-0.5 block max-w-[5.4em] font-display text-[1.3rem] leading-[0.92] uppercase sm:text-[1.45rem] lg:text-[1.8rem] ${t.big}`}>
+        {availability}!
+      </span>
+    </Starburst>
+  )
+}
+
+/** Comic speed lines streaking in from the left (decorative; colour = currentColor). */
+export function SpeedLines({ className = '' }) {
+  // [y, where the streak ends (0–400), stroke width in px] — placed by hand for rhythm
+  const lines = [
+    [6, 250, 3], [14, 340, 6], [21, 190, 2], [29, 300, 4], [37, 380, 8], [45, 230, 3], [52, 330, 5],
+    [60, 160, 2], [67, 360, 7], [75, 270, 3], [83, 210, 5], [91, 320, 2], [97, 180, 4],
+  ]
+  return (
+    <svg viewBox="0 0 400 100" preserveAspectRatio="none" className={className} aria-hidden="true">
+      {lines.map(([y, end, w]) => (
+        <line key={y} x1="-10" y1={y} x2={end} y2={y} stroke="currentColor" strokeWidth={w} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
   )
 }
 

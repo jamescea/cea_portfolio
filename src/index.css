@@ -311,3 +311,51 @@
   background-image: radial-gradient(rgb(20 18 16 / 0.16) 28%, transparent 32%);
   background-size: 4px 4px;
 }
+
+/* ───────────────────────── Comic devices ───────────────────────── */
+/* Halftone shading in a card's lower-right corner, under its content (needs a
+   positioned parent; `isolate` keeps the dots above the card's own background). */
+@utility shade {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 70%;
+    height: 70%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(20 18 16 / 0.13) 30%, transparent 33%);
+    background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(315deg, #000 0%, transparent 72%);
+    mask-image: linear-gradient(315deg, #000 0%, transparent 72%);
+  }
+}
+
+/* A burst sticker wobbles once when hovered. `transform` (not `rotate`) so it adds
+   to any tilt the sticker already has. Reduced motion: the global rule above makes
+   it instant, i.e. no wobble. */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  45% {
+    transform: rotate(6deg);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+  85% {
+    transform: rotate(1.5deg);
+  }
+}
+@utility wobble-hover {
+  &:hover {
+    animation: wobble 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+  }
+}
