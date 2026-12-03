@@ -34,20 +34,106 @@ export const ticker = ['Developer', 'Creator', 'Problem solver', 'Web apps', 'Mo
 export const nav = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ]
 
+// Only skills James has confirmed. Don't add any until he does.
+// `lead` marks the item shown largest in its group (with an optional note).
 export const skillGroups = [
   { key: 'programming', title: 'Programming', items: ['JavaScript', 'Python'], tone: 'red' },
   { key: 'frontend', title: 'Frontend', items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS'], tone: 'mustard' },
   { key: 'backend', title: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs'], tone: 'cobalt' },
+  { key: 'mobile', title: 'Mobile', items: ['Flutter', 'React Native'], tone: 'red', lead: 'Flutter', note: 'Building the SamaOne resident app with it at FLOZAD.' },
+  { key: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Visual Studio Code', 'Figma'], tone: 'cream' },
   { key: 'database', title: 'Database', items: ['MongoDB'], tone: 'orange' },
-  { key: 'mobile', title: 'Mobile', items: ['React Native', 'Flutter'], tone: 'red' },
-  { key: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Visual Studio Code'], tone: 'cream' },
   { key: 'deployment', title: 'Deployment', items: ['Vercel'], tone: 'cobalt' },
 ]
+
+/* ─────────────────────────── Experience: FLOZAD ───────────────────────────
+   Rules: no invented metrics, user counts, client quotes, logos or features.
+   The repos are private — no repo links, admin URLs or customer data.
+   Anything unconfirmed is a TODO(James) and simply isn't shown. */
+export const experience = {
+  company: 'FLOZAD',
+  role: 'Full-Stack Developer Intern',
+  dates: 'November 2026 – Present',
+  setup: 'Hybrid · O & L Building',
+  opener: { caption: 'November 2026. James joins FLOZAD…', bubble: 'Okay. What are we building?' },
+  intro: 'Two stories from FLOZAD so far: designing and building for an HOA platform, and chasing a POS bug across two screens.',
+  crewCaption: 'The crew, on site.',
+
+  samaone: {
+    id: 'samaone',
+    part: 1,
+    name: 'SamaOne',
+    kicker: 'HOA & subdivision management platform · Philippines',
+    brief: 'A platform for running homeowners’ associations and subdivisions, built by a small team as three products.',
+    products: [
+      { name: 'Resident app', platform: 'Mobile · Flutter', who: 'Me' },
+      { name: 'Guard app & vendors', platform: 'Tablet', who: 'Elmira' },
+      { name: 'Admin portal', platform: 'Web', who: 'El-Jane' },
+    ],
+    registration: 'Resident and guard sign-up: full name, email, phone and password.',
+    build: 'I build the Resident mobile app in Flutter.',
+    design: 'I also designed the product in Figma: the resident app, the guard app, the admin portal and every finance flow.',
+    financeFlows: [
+      { side: 'Residents', items: ['Bills & statement of account', 'Payments & receipts', 'Meralco bill payment', 'Auto-debit & saved cards', 'Documents & financials'] },
+      { side: 'Admins', items: ['Billing', 'Payment verification', 'Collections', 'Delinquency', 'Financial reports'] },
+    ],
+    // Teammates get the credit for their parts; never present their work as James's.
+    teammates: [
+      { name: 'Elmira', work: 'guard app & vendors' },
+      { name: 'El-Jane', work: 'admin portal' },
+    ],
+    tech: ['Flutter', 'Figma', 'Git/GitHub'], // TODO(James): add the backend & database once confirmed
+    deskCaption: 'The resident app, frame by frame.',
+    lunchCaption: 'Meanwhile… lunch.',
+  },
+
+  leannies: {
+    id: 'leannies',
+    part: 2,
+    name: 'Leannie’s POS',
+    kicker: 'Point of sale for a food business · client project under FLOZAD',
+    role: 'Full-stack: I work across every feature of the POS, web and mobile, plus bug fixing.',
+    establishing: 'Meanwhile, at the counter…',
+    tech: [], // TODO(James): confirm the stack. Nothing is listed until you do (no guessing frameworks).
+    caseFile: {
+      title: 'The order display that kept blacking out',
+      // TODO(James): set to true once the fix is confirmed (only then does the site say "fixed"),
+      // or false if it's still open. null = not confirmed yet → the strip ends "To be continued…".
+      resolved: null,
+      problem: {
+        bubble: 'Webpage not available.',
+        text: 'The customer-facing order display, an Android WebView kiosk on its own screen, kept dropping to “Webpage not available” after the main POS refreshed. While the cashier rang up an order, it didn’t show the live items or prices.',
+      },
+      investigation: {
+        bubble: 'Add, change, remove, clear… does every tap reach that screen?',
+        text: 'Traced how each cart change (add, quantity change, remove, clear) syncs from the main register to the customer display.',
+      },
+      work: {
+        caption: 'Later that sprint…',
+        items: [
+          'Making the display get an update on every cart change, not only at checkout.',
+          'Giving the second screen scoped, read-only access, so it doesn’t fail on login/CSRF redirects without the cashier’s session.',
+          'Keeping the last order on screen and retrying gracefully when the network drops, instead of a hard reload loop.',
+        ],
+      },
+      result: {
+        fixed: { caption: 'Case closed.', bubble: 'Every item. Every price. Live.', text: 'The display stays up through POS refreshes and shows the order as it’s rung up.' },
+        open: { caption: 'To be continued…', text: 'Final result to be confirmed.' },
+      },
+      skills: ['Real-time sync', 'Session & auth edge cases', 'Android WebView behavior', 'Debugging across devices'],
+    },
+  },
+
+  // Photo slots → image names in src/data/images.json (filled by the image pipeline).
+  // A slot whose image is missing or still `needsConsent: true` simply isn't rendered.
+  photos: {},
+}
 
 // Links: set `github` / `live` / `screenshot` to a real value when available.
 // Nothing is rendered for a link that is null, so nothing fake ever shows.
@@ -119,5 +205,8 @@ export const timeline = [
   { year: '2023', title: 'JPCS Chapter Representative', note: 'Representing fellow IT students through 2025.' },
   { year: '2026', title: 'GuidED capstone', note: 'Documenter & System Analyst, March – October.' },
   { year: '2026', title: 'Shipped TaskFlow', note: 'Full-stack task management app, October.' },
+  { year: '2026', title: 'Joined FLOZAD as Full-Stack Developer Intern', note: 'November. Hybrid, O & L Building.' },
+  { year: '2026', title: 'SamaOne resident app (Flutter)', note: 'Building it, and designed the product in Figma.' },
+  { year: '2026', title: 'Leannie’s POS — web & mobile', note: 'Client project: features and bug fixing.' },
   { year: '2027', title: 'Expected graduation', note: 'BSIT-MWA, Class of 2027.' },
 ]

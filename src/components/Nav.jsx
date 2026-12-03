@@ -94,11 +94,11 @@ export default function Nav() {
         Skip to content
       </a>
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[4.5rem] md:px-8">
-        <a ref={logoRef} href="#top" className="group flex items-center gap-2.5">
+        <a ref={logoRef} href="#top" className="group flex shrink-0 items-center gap-2.5">
           <span aria-hidden="true" className="relative grid h-10 w-10 place-items-center rounded-full border-[3px] border-ink bg-red-ink shadow-print-sm transition-transform group-hover:-rotate-12">
             <span className="font-display text-base leading-none text-cream">JC</span>
           </span>
-          <span className="font-display text-xl tracking-wide uppercase">James Cea</span>
+          <span className="font-display text-xl tracking-wide whitespace-nowrap uppercase">James Cea</span>
           <span className="sr-only">— back to top</span>
         </a>
 
@@ -108,7 +108,7 @@ export default function Nav() {
               <a
                 href={`#${n.id}`}
                 aria-current={active === n.id ? 'true' : undefined}
-                className={`relative px-3 py-2 font-mono text-xs font-bold tracking-[0.18em] uppercase transition-colors hover:text-red-ink ${
+                className={`relative px-2 py-2 font-mono text-xs font-bold tracking-[0.12em] uppercase lg:px-3 lg:tracking-[0.18em] transition-colors hover:text-red-ink ${
                   active === n.id ? 'text-red-ink' : ''
                 }`}
               >
@@ -123,7 +123,7 @@ export default function Nav() {
 
         <a
           href={`mailto:${profile.email}`}
-          className="hidden items-center gap-1.5 border-[3px] border-ink bg-mustard px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase shadow-print-sm transition-transform hover:-translate-y-0.5 md:inline-flex"
+          className="hidden items-center gap-1.5 border-[3px] border-ink bg-mustard px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase shadow-print-sm transition-transform hover:-translate-y-0.5 lg:inline-flex"
         >
           Say hello <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>

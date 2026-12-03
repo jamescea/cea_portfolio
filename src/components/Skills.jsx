@@ -15,10 +15,10 @@ const span = {
   programming: 'lg:col-span-2',
   frontend: 'lg:col-span-2 lg:row-span-2',
   backend: 'lg:col-span-2',
-  database: 'lg:col-span-1',
-  mobile: 'lg:col-span-1',
+  mobile: 'lg:col-span-2',
   tools: 'lg:col-span-2',
-  deployment: 'sm:col-span-2 lg:col-span-4',
+  database: 'lg:col-span-1',
+  deployment: 'sm:col-span-2 lg:col-span-3',
 }
 
 export default function Skills() {
@@ -81,12 +81,18 @@ export default function Skills() {
                   </div>
                   <ul className={`flex flex-1 flex-col justify-center px-4 py-4 ${big ? 'gap-3 lg:py-8' : 'gap-1.5'}`}>
                     {g.items.map((s) => (
-                      <li key={s} className={`flex items-baseline gap-3 font-display tracking-wide uppercase ${big ? 'text-3xl lg:text-[2.6rem] lg:leading-[1.05]' : 'text-2xl'}`}>
+                      <li
+                        key={s}
+                        className={`flex items-baseline gap-3 font-display tracking-wide uppercase ${
+                          g.lead === s ? 'text-5xl leading-none text-mustard lg:text-6xl' : big ? 'text-3xl lg:text-[2.6rem] lg:leading-[1.05]' : 'text-2xl'
+                        }`}
+                      >
                         <span className="h-2 w-2 shrink-0 translate-y-[-0.3em] rounded-full bg-current opacity-40 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                         {s}
                       </li>
                     ))}
                   </ul>
+                  {g.note && <p className="border-t-2 border-dashed border-cream/25 px-4 py-3 text-sm leading-snug text-cream/80">{g.note}</p>}
                 </Reveal>
               )
             })}

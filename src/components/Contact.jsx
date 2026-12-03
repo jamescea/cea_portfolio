@@ -59,7 +59,7 @@ export default function Contact() {
 
       <div className="relative z-[2] mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-12">
         <div className="pb-6 lg:col-span-8 lg:pb-28">
-          <SectionLabel no="06" className="text-mustard">Contact</SectionLabel>
+          <SectionLabel no="07" className="text-mustard">Contact</SectionLabel>
 
           <Reveal>
             <h2

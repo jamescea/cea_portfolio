@@ -3,6 +3,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
+import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Journey from './components/Journey'
 import Contact from './components/Contact'
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <Experience />
         <Projects />
         {/* psychedelic hand-off from the work section into the journey */}
         <div className="bg-cream" aria-hidden="true">

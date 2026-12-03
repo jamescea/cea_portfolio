@@ -213,3 +213,32 @@ export function PopButton({ as = 'a', variant = 'ink', className = '', children,
 export function Tape({ className = '' }) {
   return <span aria-hidden="true" className={`absolute h-7 w-24 bg-mustard/70 mix-blend-multiply ${className}`} style={{ clipPath: 'polygon(3% 0,97% 4%,100% 100%,0 94%)' }} />
 }
+
+/** Comic narration box ("MEANWHILE…"). Real text, lettered in the comic face. */
+export function Caption({ children, className = '', tone = 'mustard', as: Comp = 'p' }) {
+  const tones = { mustard: 'bg-mustard text-ink', cream: 'bg-cream text-ink', ink: 'bg-ink text-cream' }
+  return (
+    <Comp className={`w-fit border-[3px] border-ink px-3 py-1 font-comic text-lg leading-tight tracking-wide uppercase ${tones[tone]} ${className}`}>
+      {children}
+    </Comp>
+  )
+}
+
+/** Speech bubble. The words stay real text; only the tail is decorative SVG. */
+export function SpeechBubble({ children, tail = 'left', className = '', size = 'text-xl' }) {
+  return (
+    <div className={className}>
+    <div className="relative w-fit border-[3px] border-ink bg-cream px-4 py-2 text-ink shadow-print-sm">
+      <p className={`font-comic leading-tight tracking-wide ${size}`}>{children}</p>
+      <svg
+        viewBox="0 0 40 30"
+        className={`absolute -bottom-[26px] h-[30px] w-10 ${tail === 'left' ? 'left-5 -scale-x-100' : 'right-5'}`}
+        aria-hidden="true"
+      >
+        <path d="M2 0 L38 0 L34 28 Z" fill="var(--color-cream)" stroke="var(--color-ink)" strokeWidth="3" strokeLinejoin="round" />
+        <rect x="4" y="-3" width="30" height="5" fill="var(--color-cream)" />
+      </svg>
+    </div>
+    </div>
+  )
+}

@@ -7,7 +7,7 @@ export default function Journey() {
   return (
     <section id="journey" className="cv-auto paper-grain relative overflow-hidden bg-paper pt-10 pb-24 md:pb-32" aria-labelledby="journey-title">
       <div className="relative z-[2] mx-auto max-w-7xl px-5 md:px-8">
-        <SectionLabel no="05" className="text-red-ink">Education &amp; leadership</SectionLabel>
+        <SectionLabel no="06" className="text-red-ink">Education &amp; leadership</SectionLabel>
 
         {/* Newspaper masthead */}
         <Reveal className="mt-8 border-y-[3px] border-ink py-4 text-center">
@@ -117,10 +117,12 @@ export default function Journey() {
           <Reveal>
             <h3 className="font-display text-3xl tracking-wide uppercase">Timeline</h3>
           </Reveal>
-          <ol className="relative mt-8 grid gap-0 md:grid-cols-5">
-            <span className="absolute top-0 bottom-0 left-[19px] w-[3px] bg-ink md:top-[19px] md:right-0 md:bottom-auto md:left-0 md:h-[3px] md:w-auto" aria-hidden="true" />
+          {/* Mobile: one vertical rule. md+: rows of four, each entry drawing its own stretch of the rule so it reads across every row. */}
+          <ol className="relative mt-8 grid gap-0 md:grid-cols-4 md:gap-y-12">
+            <span className="absolute top-0 bottom-0 left-[19px] w-[3px] bg-ink md:hidden" aria-hidden="true" />
             {timeline.map((t, i) => (
-              <Reveal as="li" key={t.title} delay={i * 0.08} className="relative flex gap-5 pb-8 md:flex-col md:gap-4 md:pr-4 md:pb-0">
+              <Reveal as="li" key={t.title} delay={(i % 4) * 0.08} className="relative flex gap-5 pb-8 md:flex-col md:gap-4 md:pr-5 md:pb-0">
+                <span className="absolute top-[19px] right-0 left-0 hidden h-[3px] bg-ink md:block" aria-hidden="true" />
                 <span
                   className={`relative z-[1] grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-ink ${
                     i === timeline.length - 1 ? 'border-dashed bg-cream' : ['bg-red', 'bg-mustard', 'bg-cobalt', 'bg-orange'][i % 4]

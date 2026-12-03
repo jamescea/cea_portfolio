@@ -277,7 +277,7 @@ export default function Projects() {
       <div className="relative z-[2] mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionLabel no="04" className="text-cobalt">Selected work</SectionLabel>
+            <SectionLabel no="05" className="text-cobalt">Selected work</SectionLabel>
             <Reveal>
               <h2 id="work-title" className="mt-8 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.86] uppercase">
                 Things I’ve <span className="relative inline-block text-cream [-webkit-text-stroke:3px_var(--color-ink)] [paint-order:stroke_fill] [text-shadow:0.05em_0.05em_0_var(--color-red)]">built.</span>
