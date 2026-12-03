@@ -6,6 +6,7 @@
 import { readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { SITE_URL } from '../site.config.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -34,7 +35,27 @@ const fonts = ['anton-latin-400-normal', 'space-grotesk-latin-wght-normal']
   .join('\n    ')
 html = html.replace('</title>', `</title>\n    ${fonts}`)
 
+if (html.includes('%SITE_URL%')) throw new Error('%SITE_URL% was not filled in')
 await writeFile(path.join(dist, 'index.html'), html)
+
+// Sitemap (one page; lastmod = build date) and robots.txt pointing at it, from site.config.js
+const today = new Date().toISOString().slice(0, 10)
+await writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+    <lastmod>${today}</lastmod>
+  </url>
+</urlset>
+`,
+)
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`)
 
 // Photos waiting on consent (needsConsent: true in src/data/images.json) are never
 // rendered, so don't deploy their files either. Vite copies all of public/ into dist/.

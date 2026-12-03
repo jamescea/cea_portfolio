@@ -10,10 +10,12 @@
     />
     <meta name="author" content="James Howard Villaroza Cea" />
     <meta name="theme-color" content="#F2B632" />
+    <link rel="canonical" href="%SITE_URL%/" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="profile" />
+    <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:site_name" content="James Cea" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -23,10 +25,16 @@
       property="og:description"
       content="Portfolio of James Cea, a full-stack web &amp; mobile developer from Metro Manila, Philippines. Open for work."
     />
-    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta property="og:image" content="%SITE_URL%/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="James Cea — Code. Create. Experiment." />
-    <meta name="twitter:image" content="/images/og-image.jpg" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of James Cea, a full-stack web &amp; mobile developer from Metro Manila, Philippines. Open for work."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="James Cea — Code. Create. Experiment." />
 
     <link
       rel="preload"
@@ -61,6 +69,8 @@
         "@type": "Person",
         "name": "James Howard Villaroza Cea",
         "alternateName": "James Cea",
+        "url": "%SITE_URL%/",
+        "image": "%SITE_URL%/images/og-image.jpg",
         "jobTitle": "Full-Stack Web & Mobile Developer",
         "worksFor": { "@type": "Organization", "name": "FLOZAD" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "National University – Mall of Asia" },
