@@ -1,11 +1,11 @@
 # Source images
 
-Nothing in this folder is deployed. The site only serves what `scripts/image-pipeline/export_images.py` writes to `public/images/`.
+Nothing in this folder is deployed, and only this README is committed: keep the photos themselves backed up somewhere else. The site only serves what `scripts/image-pipeline/export_images.py` writes to `public/images/`.
 
 | Folder | What it is |
 | --- | --- |
 | `originals/` | Your photos, exactly as provided. Never modified. |
-| `cutouts/` | Lossless, full-resolution background-removed PNG masters. |
+| `cutouts/` | Lossless, full-resolution background-removed PNG masters. Not committed (git-ignored). |
 | `flozad/` | FLOZAD / Leannie's photos, exactly as provided. Not committed (git-ignored). |
 
 ## Cutouts
