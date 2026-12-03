@@ -25,17 +25,21 @@ function Panel({ className = '', bg = 'bg-cream', delay, children, ...rest }) {
   )
 }
 
+/** A photo printed into a panel: a little more ink, with a fine dot screen over it. */
 function PanelPhoto({ slot, sizes, className = '' }) {
   const p = photoFor(slot)
   if (!p) return null
   return (
-    <Picture
-      name={p.name}
-      alt={p.alt}
-      sizes={sizes}
-      className={`block h-full w-full object-cover ${className}`}
-      style={p.position ? { objectPosition: p.position } : undefined}
-    />
+    <>
+      <Picture
+        name={p.name}
+        alt={p.alt}
+        sizes={sizes}
+        className={`print-photo absolute inset-0 block h-full w-full object-cover ${className}`}
+        style={p.position ? { objectPosition: p.position } : undefined}
+      />
+      <span className="print-screen pointer-events-none absolute inset-0" aria-hidden="true" />
+    </>
   )
 }
 
@@ -70,6 +74,7 @@ export default function Experience() {
   const l = x.leannies
   const cf = l.caseFile
   const result = cf.resolved === true ? cf.result.fixed : cf.result.open
+  const resultSlot = cf.resolved === true ? 'resultFixed' : 'result'
 
   const opener = photoFor('opener')
   const desk = photoFor('desk')
@@ -171,12 +176,12 @@ export default function Experience() {
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">{s.registration}</p>
           </Panel>
 
-          <Panel delay={0.08} className="md:col-span-7">
+          <Panel delay={0.08} className="flex flex-col md:col-span-7 md:row-span-2">
             <div className="border-b-[3px] border-ink bg-ink px-6 py-5 text-cream sm:px-7">
               <Caption tone="cream">My part</Caption>
               <p className="mt-3 font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-[0.95] uppercase">{s.build}</p>
             </div>
-            <div className="p-6 sm:p-7">
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
               <p className="leading-relaxed">{s.design}</p>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 {s.financeFlows.map((f) => (
@@ -193,19 +198,19 @@ export default function Experience() {
                   </div>
                 ))}
               </div>
-              <Chips items={s.tech} label="SamaOne tools" className="mt-6" />
+              <Chips items={s.tech} label="SamaOne tools" className="mt-auto pt-6" />
             </div>
           </Panel>
 
           {desk && (
-            <Panel className={`${lunch ? 'md:col-span-7' : 'md:col-span-12'} aspect-[4/3] md:aspect-auto md:min-h-[360px]`}>
-              <PanelPhoto slot="desk" sizes="(min-width: 768px) 60vw, 92vw" />
+            <Panel className="aspect-[4/3] md:col-span-5 md:aspect-auto md:min-h-[320px]">
+              <PanelPhoto slot="desk" sizes="(min-width: 1280px) 500px, (min-width: 768px) 40vw, 92vw" />
               <Caption className="absolute top-3 left-3">{s.deskCaption}</Caption>
             </Panel>
           )}
           {lunch && (
-            <Panel delay={0.08} className={`${desk ? 'md:col-span-5' : 'md:col-span-12'} aspect-[4/3] md:aspect-auto md:min-h-[360px]`}>
-              <PanelPhoto slot="lunch" sizes="(min-width: 768px) 40vw, 92vw" />
+            <Panel className="aspect-[4/3] md:col-span-12 md:aspect-[21/8]">
+              <PanelPhoto slot="lunch" sizes="(min-width: 1280px) 1216px, 94vw" />
               <Caption className="absolute top-3 left-3">{s.lunchCaption}</Caption>
             </Panel>
           )}
@@ -279,9 +284,9 @@ export default function Experience() {
 
             {/* 4 · Result (only says "fixed" once content.js says resolved: true) */}
             <Panel as="li" delay={0.24} className="flex flex-col">
-              {photoFor('result') && (
+              {photoFor(resultSlot) && (
                 <div className="relative aspect-[4/3] border-b-[3px] border-ink">
-                  <PanelPhoto slot="result" sizes="(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 92vw" />
+                  <PanelPhoto slot={resultSlot} sizes="(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 92vw" />
                 </div>
               )}
               <div className="flex flex-1 flex-col gap-4 p-5">

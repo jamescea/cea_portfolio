@@ -14,6 +14,8 @@ export function imageSrc(name, width) {
 export default function Picture({ name, alt, sizes = '100vw', className = '', loading = 'lazy', fetchPriority, style, decoding = 'async', ...rest }) {
   const entry = manifest[name]
   if (!entry) throw new Error(`Unknown image "${name}"`)
+  // Photos with someone besides James stay hidden until images.json says needsConsent: false.
+  if (entry.needsConsent) return null
   const set = (ext) => entry.widths.map((w) => `/images/${entry.folder}/${name}-${w}.${ext} ${w}w`).join(', ')
   const largest = entry.widths[entry.widths.length - 1]
   const height = Math.round((entry.h / entry.w) * largest)

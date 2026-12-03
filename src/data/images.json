@@ -72,5 +72,113 @@
   ],
   "w": 765,
   "h": 306
+ },
+ "flozad-thumbs-up": {
+  "folder": "photos/flozad",
+  "widths": [
+   400,
+   640,
+   960
+  ],
+  "w": 2316,
+  "h": 2902,
+  "source": "IMG_2074",
+  "needsConsent": false
+ },
+ "flozad-desk": {
+  "folder": "photos/flozad",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "w": 3684,
+  "h": 4284,
+  "source": "IMG_2067",
+  "needsConsent": false
+ },
+ "flozad-lunch": {
+  "folder": "photos/flozad",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "w": 3024,
+  "h": 3628,
+  "source": "IMG_2073",
+  "needsConsent": true
+ },
+ "leannies-storefront": {
+  "folder": "photos/flozad",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "w": 3024,
+  "h": 3064,
+  "source": "IMG_2077",
+  "needsConsent": false
+ },
+ "leannies-display-error": {
+  "folder": "photos/flozad",
+  "widths": [
+   360,
+   600,
+   900
+  ],
+  "w": 3024,
+  "h": 3225,
+  "source": "IMG_2080",
+  "needsConsent": false
+ },
+ "leannies-pos": {
+  "folder": "photos/flozad",
+  "widths": [
+   360,
+   600,
+   900
+  ],
+  "w": 4284,
+  "h": 5370,
+  "source": "IMG_2086",
+  "needsConsent": true
+ },
+ "leannies-kiosk-check": {
+  "folder": "photos/flozad",
+  "widths": [
+   360,
+   600,
+   900
+  ],
+  "w": 3427,
+  "h": 5369,
+  "source": "IMG_4525",
+  "needsConsent": false
+ },
+ "leannies-kiosk-thumbs": {
+  "folder": "photos/flozad",
+  "widths": [
+   360,
+   600,
+   900
+  ],
+  "w": 2316,
+  "h": 3088,
+  "source": "IMG_2089",
+  "needsConsent": false
+ },
+ "flozad-crew": {
+  "folder": "photos/flozad",
+  "widths": [
+   640,
+   1000,
+   1400
+  ],
+  "w": 4032,
+  "h": 3024,
+  "source": "IMG_2083",
+  "needsConsent": true
  }
 }

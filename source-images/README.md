@@ -6,6 +6,7 @@ Nothing in this folder is deployed. The site only serves what `scripts/image-pip
 | --- | --- |
 | `originals/` | Your photos, exactly as provided. Never modified. |
 | `cutouts/` | Lossless, full-resolution background-removed PNG masters. |
+| `flozad/` | FLOZAD / Leannie's photos, exactly as provided. Not committed (git-ignored). |
 
 ## Cutouts
 
@@ -16,6 +17,26 @@ Nothing in this folder is deployed. The site only serves what `scripts/image-pip
 | `fullbody-cutout.png` | `IMG_1799.jpg` | Contact |
 
 Backgrounds were removed locally with BiRefNet-portrait. Hair edges were then cleaned with foreground-colour estimation (see `scripts/image-pipeline/segment.py`). Faces and bodies are untouched.
+
+## FLOZAD photos
+
+`python scripts/image-pipeline/export_images.py flozad` writes them to `public/images/photos/flozad/` (AVIF + WebP, no EXIF/GPS, sRGB). Crops and screen redactions are set in the `FLOZAD` list in that script; alt text and which panel uses which photo are in `src/data/content.js` (`experience.photos`).
+
+| Web name | From | Panel | Notes | Consent |
+| --- | --- | --- | --- | --- |
+| `flozad-thumbs-up` | IMG_2074 | Opener | | not needed |
+| `flozad-desk` | IMG_2067 | SamaOne desk | both laptop screens halftoned; cropped to leave out a colleague | not needed |
+| `flozad-lunch` | IMG_2073 | "Meanwhile… lunch." | | **needed** |
+| `leannies-storefront` | IMG_2077 | "Meanwhile, at the counter…" | | not needed |
+| `leannies-display-error` | IMG_2080 | Case file 1 · Problem | address + error lines halftoned | not needed |
+| `leannies-pos` | IMG_2086 | Case file 2 · Investigation | POS, phone and CCTV screens halftoned | **needed** |
+| `leannies-kiosk-check` | IMG_4525 | Case file 4 · Result (open) | cropped to leave out passers-by and a licence plate | not needed |
+| `leannies-kiosk-thumbs` | IMG_2089 | Case file 4 · Result (once `resolved: true`) | selfie un-mirrored | not needed |
+| `flozad-crew` | IMG_2083 | "On site at Leannie's." | selfie un-mirrored | **needed** |
+
+**Consent.** A photo with anyone besides James has `"needsConsent": true` in `src/data/images.json`. It isn't rendered, and the build deletes its files from `dist/`, so it isn't deployed either. Once the people in it say yes, change it to `false` and rebuild. Re-running the export keeps whatever `images.json` says.
+
+Not exported: IMG_1819/1820 (signed document), IMG_1815/1816/2063 (filler) and the rest of the set (similar shots of the same scenes). Add one by giving it an entry in the `FLOZAD` list.
 
 ## Changing a photo
 

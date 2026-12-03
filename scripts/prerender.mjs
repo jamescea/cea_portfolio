@@ -35,5 +35,15 @@ const fonts = ['anton-latin-400-normal', 'space-grotesk-latin-wght-normal']
 html = html.replace('</title>', `</title>\n    ${fonts}`)
 
 await writeFile(path.join(dist, 'index.html'), html)
+
+// Photos waiting on consent (needsConsent: true in src/data/images.json) are never
+// rendered, so don't deploy their files either. Vite copies all of public/ into dist/.
+const manifest = JSON.parse(await readFile(path.join(root, 'src/data/images.json'), 'utf8'))
+const withheld = Object.entries(manifest).filter(([, e]) => e.needsConsent)
+for (const [name, e] of withheld) {
+  for (const w of e.widths) {
+    for (const ext of ['avif', 'webp']) await rm(path.join(dist, 'images', e.folder, `${name}-${w}.${ext}`), { force: true })
+  }
+}
 await rm(ssrDir, { recursive: true, force: true })
-console.log(`prerendered ${(appHtml.length / 1024).toFixed(1)} KB of markup, inlined CSS, preloaded ${fonts ? fonts.split('\n').length : 0} fonts`)
+console.log(`prerendered ${(appHtml.length / 1024).toFixed(1)} KB of markup, inlined CSS, preloaded ${fonts ? fonts.split('\n').length : 0} fonts, withheld ${withheld.length} photos awaiting consent`)

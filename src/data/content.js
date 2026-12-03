@@ -63,7 +63,7 @@ export const experience = {
   setup: 'Hybrid · O & L Building',
   opener: { caption: 'November 2026. James joins FLOZAD…', bubble: 'Okay. What are we building?' },
   intro: 'Two stories from FLOZAD so far: designing and building for an HOA platform, and chasing a POS bug across two screens.',
-  crewCaption: 'The crew, on site.',
+  crewCaption: 'On site at Leannie’s.',
 
   samaone: {
     id: 'samaone',
@@ -130,9 +130,40 @@ export const experience = {
     },
   },
 
-  // Photo slots → image names in src/data/images.json (filled by the image pipeline).
-  // A slot whose image is missing or still `needsConsent: true` simply isn't rendered.
-  photos: {},
+  // Photo slots → image names in src/data/images.json (made by scripts/image-pipeline/export_images.py).
+  // A slot whose image is missing or still `needsConsent: true` in images.json isn't rendered.
+  // Alt text names nobody but James. Screens are printed over in halftone by the pipeline.
+  photos: {
+    opener: { name: 'flozad-thumbs-up', alt: 'James giving a thumbs-up in a selfie at the office', position: '50% 30%' },
+    desk: {
+      name: 'flozad-desk',
+      alt: 'James’s laptop on his desk at the office, a Figma file open on it. The screen is printed over in halftone dots so nothing on it can be read.',
+      position: '50% 28%',
+    },
+    // needsConsent: other people at the table
+    lunch: { name: 'flozad-lunch', alt: 'Lunch at the office: boxed spaghetti and burger steak on the shared table, laptops behind', position: '50% 60%' },
+    storefront: {
+      name: 'leannies-storefront',
+      alt: 'Leannie’s drive-up booth: a green order window under the Leannie’s sign, with menu boards along the drive-up lane',
+      position: '50% 22%',
+    },
+    problem: {
+      name: 'leannies-display-error',
+      alt: 'The customer display, a small screen set into a green kiosk, showing “Webpage not available”. The address and error lines under it are printed over in halftone.',
+      position: '50% 18%',
+    },
+    // needsConsent: the cashier at the terminal
+    investigation: {
+      name: 'leannies-pos',
+      alt: 'An order being rung up on the POS terminal inside the booth. The terminal, phone and CCTV screens are printed over in halftone.',
+      position: '50% 55%',
+    },
+    // The result panel's photo follows caseFile.resolved: checking the display while it's open, thumbs-up once fixed.
+    result: { name: 'leannies-kiosk-check', alt: 'James leaning in to check the customer display on the green Leannie’s kiosk by the drive-up lane', position: '35% 38%' },
+    resultFixed: { name: 'leannies-kiosk-thumbs', alt: 'James smiling with a thumbs-up beside the Leannie’s kiosk', position: '50% 40%' },
+    // needsConsent: two other people in the selfie
+    crew: { name: 'flozad-crew', alt: 'Group selfie of James and two others in front of the Leannie’s storefront', position: '50% 45%' },
+  },
 }
 
 // Links: set `github` / `live` / `screenshot` to a real value when available.

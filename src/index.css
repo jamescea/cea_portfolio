@@ -300,3 +300,14 @@
     transform: scale(2.2) rotate(-16deg);
   }
 }
+
+/* ───────────────────────── Printed photos ───────────────────────── */
+/* A photo printed into a comic panel: a touch more contrast and ink, plus a fine
+   dot screen laid over it (plain alpha, no blend mode). Faces stay as they are. */
+@utility print-photo {
+  filter: contrast(1.06) saturate(1.08);
+}
+@utility print-screen {
+  background-image: radial-gradient(rgb(20 18 16 / 0.16) 28%, transparent 32%);
+  background-size: 4px 4px;
+}
