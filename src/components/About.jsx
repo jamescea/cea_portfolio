@@ -4,7 +4,7 @@ import { education, profile } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
 import { useScrollFx } from './ui/useScrollFx'
-import { Drips, GroovyFlower, Reveal, SectionLabel, Squiggle, Tape } from './ui/graphics'
+import { Drips, Reveal, SectionLabel, Tape } from './ui/graphics'
 
 const HALFTONE = '/images/cutouts/portrait-halftone.webp'
 const RATIO = `${manifest.portrait.w} / ${manifest.portrait.h}`
@@ -42,11 +42,7 @@ export default function About() {
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:pl-6">
             <Reveal>
               <h2 id="about-title" className="font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.92] text-balance uppercase">
-                A little about the <span className="text-red">person</span> behind the{' '}
-                <span className="relative inline-block">
-                  code.
-                  <Squiggle className="absolute -bottom-3 left-0 h-4 w-full" color="var(--color-mustard)" />
-                </span>
+                A little about the <span className="text-red">person</span> behind the code.
               </h2>
             </Reveal>
           </div>
@@ -85,10 +81,6 @@ export default function About() {
                   </div>
                 </div>
                 <p className="mt-3 font-mono text-[0.7rem] tracking-widest text-ink-soft uppercase">Fig. 1 — The developer, off-duty.</p>
-                <div className="absolute top-[26%] -right-2 z-[2] rotate-6 border-[3px] border-ink bg-cobalt px-3 py-1.5 font-display text-lg tracking-wide text-cream uppercase shadow-print-sm sm:-right-6">
-                  Hi there.
-                </div>
-                <GroovyFlower petal="var(--color-mustard)" center="var(--color-cream)" className="absolute bottom-6 -left-5 w-16 -rotate-12 sm:-left-8 sm:w-20" />
               </Reveal>
 
               {/* Snapshot pasted on */}
@@ -116,8 +108,8 @@ export default function About() {
                 <strong className="font-semibold">National University – Mall of Asia</strong>, specializing in Mobile and Web Applications.
               </p>
               <p>
-                I enjoy developing practical web and mobile applications, exploring interface design, and turning ideas into functional digital
-                experiences. Most of my work lives in the JavaScript world — React on the front, Node.js and Express behind it, MongoDB underneath —
+                I enjoy developing practical web and mobile applications, exploring interface design, and turning ideas into apps that actually
+                work. Most of my work lives in the JavaScript world — React on the front, Node.js and Express behind it, MongoDB underneath —
                 with React Native and Flutter when the idea belongs in someone’s pocket.
               </p>
               <p>

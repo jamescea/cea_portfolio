@@ -1,5 +1,5 @@
 import { skillGroups } from '../data/content'
-import { Reveal, SectionLabel, Sparkle, WavyRings, Zigzag } from './ui/graphics'
+import { Bullet, Reveal, SectionLabel, WavyRings, Zigzag } from './ui/graphics'
 
 // band = the category's printed label; text on every band is ≥24px display type (WCAG AA large text).
 // dots = colour of the halftone shading that runs into each row from the right.
@@ -23,8 +23,6 @@ export default function Skills() {
       <Zigzag color="var(--color-ink)" className="pointer-events-none absolute inset-x-0 bottom-full h-5 md:h-6" />
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* oversized specimen type */}
-        <div className="absolute -top-6 right-[-4vw] font-display text-[28vw] leading-none text-cream/[0.04] uppercase select-none before:content-['Stack']" />
         {/* faint op-art rings */}
         <WavyRings
           rings={12}
@@ -51,7 +49,7 @@ export default function Skills() {
                   the stack.
                 </p>
                 <p className="mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-cream/70 uppercase">
-                  <Sparkle className="h-3 w-3 text-red" /> {total} tools · {skillGroups.length} categories
+                  <Bullet className="h-2 w-2 text-red" /> {total} tools · {skillGroups.length} categories
                 </p>
               </Reveal>
             </div>

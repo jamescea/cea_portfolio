@@ -1,7 +1,7 @@
 import { ArrowRight, GraduationCap, MapPin, Users } from 'lucide-react'
 import { education, leadership, profile, timeline } from '../data/content'
 import Picture from './ui/Picture'
-import { GroovyFlower, Reveal, SectionLabel, Sparkle, Starburst, Tape } from './ui/graphics'
+import { Bullet, Reveal, SectionLabel, Starburst, Tape } from './ui/graphics'
 
 export default function Journey() {
   return (
@@ -13,9 +13,9 @@ export default function Journey() {
         <Reveal className="mt-8 border-y-[3px] border-ink py-4 text-center">
           <p className="flex items-center justify-center gap-3 font-mono text-[0.68rem] font-bold tracking-[0.25em] uppercase">
             <span className="hidden sm:inline">Est. 2023</span>
-            <Sparkle className="hidden h-2.5 w-2.5 sm:block" />
+            <Bullet className="hidden h-1.5 w-1.5 sm:block" />
             <span>The journey so far</span>
-            <Sparkle className="hidden h-2.5 w-2.5 sm:block" />
+            <Bullet className="hidden h-1.5 w-1.5 sm:block" />
             <span className="hidden sm:inline">Metro Manila edition</span>
           </p>
           <h2 id="journey-title" className="mt-2 text-balance font-display text-[clamp(2.6rem,9vw,6.5rem)] leading-[0.9] uppercase">
@@ -74,7 +74,6 @@ export default function Journey() {
                   </a>
                 </div>
               </div>
-              <GroovyFlower petal="var(--color-cream)" center="var(--color-cobalt)" className="absolute -top-8 -left-6 w-16 -rotate-12 sm:w-20" />
             </Reveal>
           </div>
 
@@ -103,7 +102,7 @@ export default function Journey() {
               <ul className="mt-5 space-y-3">
                 {leadership.points.map((pt) => (
                   <li key={pt} className="flex gap-3 leading-relaxed">
-                    <Sparkle className="mt-1.5 h-3.5 w-3.5 shrink-0 text-red" />
+                    <Bullet className="mt-[0.55em] h-2 w-2 text-red" />
                     {pt}
                   </li>
                 ))}

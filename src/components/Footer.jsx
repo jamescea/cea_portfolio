@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, Github, Linkedin } from 'lucide-react'
 import { profile } from '../data/content'
-import { Sparkle } from './ui/graphics'
+import { Bullet } from './ui/graphics'
 
 /* global __BUILD_YEAR__ */
 export default function Footer() {
@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col gap-6 border-t-2 border-cream/20 pt-6 font-mono text-xs tracking-[0.15em] uppercase sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-2 text-cream/70">
             © {year} {profile.fullName}
-            <Sparkle className="h-2.5 w-2.5 text-red" />
+            <Bullet className="h-1.5 w-1.5 text-red" />
             Designed &amp; built in Metro Manila
           </p>
           <ul className="flex gap-3">

@@ -81,7 +81,7 @@ export default function Contact() {
           <Reveal delay={0.1}>
             <p className="mt-6 font-serif text-3xl italic sm:text-4xl">Let’s make something great.</p>
             <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream">
-              Have an idea, project, or opportunity in mind? I’d love to connect and explore what we can create together. {profile.status.contactLine}
+              Hiring for a web or mobile role, or have an app that needs building? Tell me about it. {profile.status.contactLine}
             </p>
           </Reveal>
 

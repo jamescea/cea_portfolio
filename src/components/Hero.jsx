@@ -5,7 +5,7 @@ import { profile, ticker } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
 import { useScrollFx } from './ui/useScrollFx'
-import { AvailabilityBurst, GroovyFlower, Marquee, PopButton, SectionLabel, Sparkle } from './ui/graphics'
+import { AvailabilityBurst, Bullet, Marquee, PopButton, SectionLabel } from './ui/graphics'
 
 const MASK = '/images/cutouts/profile-mask.webp'
 const RATIO = `${manifest.profile.w} / ${manifest.profile.h}`
@@ -45,9 +45,9 @@ export default function Hero() {
 
           <p className="enter-fade mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y-2 border-ink py-1.5 font-mono text-[0.68rem] font-bold tracking-[0.2em] uppercase [--d:0.15s] sm:text-xs">
             <span>Vol. 01</span>
-            <Sparkle className="h-2.5 w-2.5" />
+            <Bullet className="h-1.5 w-1.5" />
             <span>Metro Manila, PH</span>
-            <Sparkle className="h-2.5 w-2.5" />
+            <Bullet className="h-1.5 w-1.5" />
             <span>{profile.role}</span>
           </p>
 
@@ -76,8 +76,7 @@ export default function Hero() {
           <div className="enter-rise-fade [--d:0.6s]">
             <p className="mt-7 font-serif text-2xl leading-tight italic sm:text-3xl">Developer. Creator. Problem solver.</p>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-              I build digital experiences through code, creativity and thoughtful design — web apps, mobile apps and the interfaces in
-              between. Right now: {profile.status.current}, finishing my BSIT at National University – Mall of Asia, and{' '}
+              I build web and mobile apps end to end: React, Node and MongoDB on the web, Flutter and React Native on the phone. Right now: {profile.status.current}, finishing my BSIT at National University – Mall of Asia, and{' '}
               <strong className="font-semibold text-ink">{profile.status.label.toLowerCase()}</strong>.
             </p>
             <div className="mt-8 flex flex-col gap-4 xs:flex-row">
@@ -104,11 +103,6 @@ export default function Hero() {
             <div className="benday animate-dot-drift absolute -inset-[28px] text-cobalt-deep motion-reduce:animate-none" />
             <div className="absolute inset-[8%] rounded-full border-2 border-dashed border-cream/40" />
           </m.div>
-
-          {/* 70s daisy peeking from behind the disc */}
-          <div className="enter-pop absolute top-[1%] right-[2%] w-[24%] [--d:0.9s] [--tilt:-90deg] lg:top-[6%] lg:-right-[2%] lg:w-[22%]" aria-hidden="true">
-            <GroovyFlower spin petal="var(--color-cream)" center="var(--color-red)" className="w-full" />
-          </div>
 
           {/* Red print silhouette + the photo, offset like a misregistered screen-print.
               Mobile: sized by width. Desktop: sized by height (118% of the column) so the
@@ -153,7 +147,7 @@ export default function Hero() {
 
       {/* Ticker */}
       <div className="relative z-[3] -rotate-1 border-y-[3px] border-ink bg-ink py-3 font-display text-xl tracking-wider text-cream uppercase sm:text-2xl">
-        <Marquee items={ticker} className="[&_svg]:text-mustard" />
+        <Marquee items={ticker} bulletClassName="text-mustard" />
       </div>
       <div className="h-8 bg-transparent" />
     </section>

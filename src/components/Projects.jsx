@@ -1,7 +1,7 @@
 import { m } from 'motion/react'
 import { ArrowRight, ExternalLink, Github } from 'lucide-react'
 import { projects } from '../data/content'
-import { Reveal, SectionLabel, Sparkle, Starburst } from './ui/graphics'
+import { Bullet, Reveal, SectionLabel, Starburst } from './ui/graphics'
 
 function ProjectLinks({ p, tone = 'cream' }) {
   const links = [
@@ -105,7 +105,7 @@ function TaskFlow() {
               ) : (
                 <>
                   <TaskflowMock />
-                  <p className="border-t-[3px] border-ink bg-paper px-3 py-1.5 font-mono text-[0.65rem] tracking-wider text-ink-soft uppercase">
+                  <p className="border-t-[3px] border-ink bg-paper py-1.5 pr-3 pl-28 font-mono text-[0.65rem] tracking-wider text-ink-soft uppercase sm:pl-32">
                     Illustrative layout · screenshot coming soon
                   </p>
                 </>
@@ -113,7 +113,7 @@ function TaskFlow() {
             </m.div>
 
             {/* the section's one sound effect: TaskFlow is live */}
-            <div className="absolute -bottom-10 -left-3 z-[2] -rotate-12 lg:-bottom-12" aria-hidden="true">
+            <div className="absolute -bottom-10 -left-3 z-[2] -rotate-12 lg:bottom-5" aria-hidden="true">
               <Starburst points={14} fill="var(--color-mustard)" className="wobble-hover h-32 w-32 sm:h-36 sm:w-36">
                 <span className="block font-comic text-xl leading-none tracking-wide sm:text-2xl">Shipped!</span>
               </Starburst>
@@ -171,7 +171,7 @@ function GuidED() {
       <Reveal className="relative">
         {/* folder tab */}
         <div className="relative z-[1] ml-4 inline-flex items-center gap-3 border-[3px] border-b-0 border-ink bg-paper px-5 py-2 font-mono text-xs font-bold tracking-[0.2em] uppercase sm:ml-10">
-          Case file #{p.issue} <Sparkle className="h-3 w-3 text-red" /> Capstone
+          Case file #{p.issue} <Bullet className="h-2 w-2 text-red" /> Capstone
         </div>
         <div className="relative -mt-[3px] border-[3px] border-ink bg-paper shadow-print-lg">
           <div className="stripes absolute inset-y-0 right-0 hidden w-10 border-l-[3px] border-ink text-ink/15 lg:block" aria-hidden="true" />
@@ -288,7 +288,7 @@ export default function Projects() {
           </div>
           <Reveal delay={0.1}>
             <p className="max-w-sm text-lg leading-relaxed text-ink-soft md:text-right">
-              One I built end-to-end, one where I made sure the build matched the plan. Both taught me something different.
+              One I built end to end, and one where my job was making sure the build matched the plan.
             </p>
           </Reveal>
         </div>

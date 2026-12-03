@@ -68,27 +68,9 @@ export function SpeedLines({ className = '' }) {
   )
 }
 
-/** Four-point sparkle used as a typographic separator (not an emoji). */
-export function Sparkle({ className = '', color = 'currentColor' }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0Z" fill={color} />
-    </svg>
-  )
-}
-
-/** 1970s daisy — rounded petals, inked outline, optional face-less centre. */
-export function GroovyFlower({ petals = 8, petal = 'var(--color-cream)', center = 'var(--color-red)', className = '', spin = false }) {
-  const list = Array.from({ length: petals }, (_, i) => (360 / petals) * i)
-  return (
-    <svg viewBox="0 0 100 100" className={`${className} ${spin ? 'animate-spin-slower motion-reduce:animate-none' : ''}`} aria-hidden="true">
-      {list.map((deg) => (
-        <ellipse key={deg} cx="50" cy="24" rx="13" ry="22" fill={petal} stroke="var(--color-ink)" strokeWidth="3" transform={`rotate(${deg} 50 50)`} />
-      ))}
-      <circle cx="50" cy="50" r="17" fill={center} stroke="var(--color-ink)" strokeWidth="3" />
-      <circle cx="50" cy="50" r="7" fill="var(--color-ink)" opacity=".18" />
-    </svg>
-  )
+/** Solid square bullet — the newsprint separator (colour = currentColor). */
+export function Bullet({ className = '' }) {
+  return <span className={`inline-block shrink-0 bg-current ${className}`} aria-hidden="true" />
 }
 
 /** Concentric, wobbling op-art rings — the psychedelic poster motif. */
@@ -172,23 +154,14 @@ export function GroovyWaves({ colors = ['var(--color-red)', 'var(--color-orange)
   )
 }
 
-/** Hand-drawn squiggle underline. */
-export function Squiggle({ className = '', color = 'var(--color-red)' }) {
-  return (
-    <svg viewBox="0 0 300 20" preserveAspectRatio="none" className={className} aria-hidden="true">
-      <path d="M3 12 C 28 2, 45 20, 70 10 S 115 2, 140 11 S 190 20, 215 9 S 265 3, 297 11" fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 /** Endless ticker strip. Pauses on hover; static under reduced motion. */
-export function Marquee({ items, className = '' }) {
+export function Marquee({ items, className = '', bulletClassName = '' }) {
   const row = (hidden) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((t, i) => (
         <span key={i} className="flex items-center">
           <span className="px-5 whitespace-nowrap">{t}</span>
-          <Sparkle className="h-4 w-4 shrink-0" />
+          <Bullet className={`h-2.5 w-2.5 ${bulletClassName}`} />
         </span>
       ))}
     </div>
