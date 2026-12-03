@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { m, useScroll } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { profile } from '../data/content'
+import { profile, ticker } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
 import { useScrollFx } from './ui/useScrollFx'
@@ -77,7 +77,8 @@ export default function Hero() {
             <p className="mt-7 font-serif text-2xl leading-tight italic sm:text-3xl">Developer. Creator. Problem solver.</p>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
               I build digital experiences through code, creativity and thoughtful design — web apps, mobile apps and the interfaces in
-              between. Currently a BSIT student at National University – Mall of Asia.
+              between. Right now: {profile.status.current}, finishing my BSIT at National University – Mall of Asia, and{' '}
+              <strong className="font-semibold text-ink">{profile.status.label.toLowerCase()}</strong>.
             </p>
             <div className="mt-8 flex flex-col gap-4 xs:flex-row">
               <PopButton href="#work" variant="ink">
@@ -156,7 +157,7 @@ export default function Hero() {
 
       {/* Ticker */}
       <div className="relative z-[3] -rotate-1 border-y-[3px] border-ink bg-ink py-3 font-display text-xl tracking-wider text-cream uppercase sm:text-2xl">
-        <Marquee items={['Developer', 'Creator', 'Problem solver', 'Web apps', 'Mobile apps', 'Metro Manila', 'Open to IT internships']} className="[&_svg]:text-mustard" />
+        <Marquee items={ticker} className="[&_svg]:text-mustard" />
       </div>
       <div className="h-8 bg-transparent" />
     </section>

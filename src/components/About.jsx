@@ -14,7 +14,7 @@ const facts = [
   ['Based in', profile.location],
   ['Studying', 'BS Information Technology'],
   ['Focus', education.specialization],
-  ['Currently', 'Looking for an IT internship'],
+  ['Currently', `${profile.status.current} — ${profile.status.label.toLowerCase()}`],
 ]
 
 const approach = [

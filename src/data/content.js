@@ -1,18 +1,35 @@
 // Single source of truth for portfolio content.
-// Everything here comes from James's resume — edit here, not in components.
+// Everything here comes from James's resume and his own updates — edit here, not in components.
 
 export const profile = {
   fullName: 'James Howard Villaroza Cea',
   displayName: 'James Cea',
   firstName: 'James',
-  role: 'Web & Mobile Developer',
+  role: 'Full-Stack Web & Mobile Developer',
   location: 'Pateros, Metro Manila, Philippines',
   email: 'jamesvcea@gmail.com',
   phone: '+63 998 287 2785',
   phoneHref: 'tel:+639982872785',
   linkedin: 'https://www.linkedin.com/in/james-howard-cea-094a79442',
   github: 'https://github.com/jamescea',
+
+  // Availability — change it here and the hero ticker, About sheet, Journey
+  // classified, Contact copy and the "open for work" badges all follow.
+  status: {
+    label: 'Open for work',
+    availability: 'Available now',
+    current: 'Full-Stack Developer Intern at FLOZAD',
+    contactLine: 'I’m open for work and available to start right away.',
+    // Journey section's newspaper classified
+    ad: {
+      headline: 'Available for work — start immediately.',
+      body: 'Full-stack web & mobile developer. React, Node/Express and MongoDB on the web; Flutter and React Native on mobile. Real team and client work at FLOZAD. Writes the requirements down first, then tests against them.',
+    },
+  },
 }
+
+// Hero ticker (the open-for-work label is pulled from profile.status)
+export const ticker = ['Developer', 'Creator', 'Problem solver', 'Web apps', 'Mobile apps', 'Metro Manila', profile.status.label, 'Full-stack @ FLOZAD']
 
 export const nav = [
   { id: 'about', label: 'About' },

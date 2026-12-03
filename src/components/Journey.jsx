@@ -1,5 +1,5 @@
 import { ArrowRight, GraduationCap, MapPin, Users } from 'lucide-react'
-import { education, leadership, timeline } from '../data/content'
+import { education, leadership, profile, timeline } from '../data/content'
 import Picture from './ui/Picture'
 import { GroovyFlower, Reveal, SectionLabel, Sparkle, Starburst, Tape } from './ui/graphics'
 
@@ -64,14 +64,11 @@ export default function Journey() {
               <div className="border-[3px] border-double border-ink p-1.5">
                 <div className="border-2 border-ink px-6 py-5">
                   <p className="flex items-center justify-between font-mono text-[0.68rem] font-bold tracking-[0.25em] uppercase">
-                    <span>Classifieds</span>
+                    <span>Classifieds · Situations wanted</span>
                     <span className="text-ink-soft">Col. 07</span>
                   </p>
-                  <p className="mt-2 font-display text-4xl leading-none uppercase">Wanted: an IT internship.</p>
-                  <p className="mt-3 max-w-lg leading-relaxed text-ink-soft">
-                    Fourth-year BSIT student, Mobile &amp; Web Applications track, seeks hands-on experience on a real team. Brings React, Node.js,
-                    Express and MongoDB — plus a habit of writing down the requirements and testing against them.
-                  </p>
+                  <p className="mt-2 font-display text-4xl leading-none uppercase">{profile.status.ad.headline}</p>
+                  <p className="mt-3 max-w-lg leading-relaxed text-ink-soft">{profile.status.ad.body}</p>
                   <a href="#contact" className="group mt-4 inline-flex items-center gap-2 font-mono text-sm font-bold tracking-wider text-red-ink uppercase underline decoration-2 underline-offset-4">
                     Inquire within <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </a>
