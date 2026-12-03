@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, m, useScroll, useTransform } from 'motion/react'
+import { AnimatePresence, m, useScroll } from 'motion/react'
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 import { profile } from '../data/content'
 import Picture from './ui/Picture'
+import { useScrollFx } from './ui/useScrollFx'
 import { Reveal, SectionLabel, Starburst, WavyRings } from './ui/graphics'
 
 const FULLBODY_MASK = '/images/cutouts/fullbody-mask.webp'
@@ -38,8 +39,8 @@ export default function Contact() {
   const timer = useRef()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const bodyY = useTransform(scrollYProgress, [0, 1], [120, 0])
-  const burstRotate = useTransform(scrollYProgress, [0, 1], [-30, 0])
+  const bodyY = useScrollFx(scrollYProgress, [0, 1], [120, 0], 0)
+  const burstRotate = useScrollFx(scrollYProgress, [0, 1], [-30, 0], 0)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -143,7 +144,7 @@ export default function Contact() {
                   {href ? (
                     <a
                       href={href}
-                      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className={`${cls} transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-cobalt hover:shadow-[5px_5px_0_0_var(--color-mustard)]`}
                     >
                       {inner}

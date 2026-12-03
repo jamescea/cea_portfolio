@@ -17,6 +17,9 @@ const app = (
   </StrictMode>
 )
 
+// Tells the safety timer in index.html that the app arrived, so scroll reveals stay on.
+window.__appStarted = true
+
 // Production HTML is prerendered (scripts/prerender.mjs) — hydrate it. In dev the root is empty.
 if (container.hasChildNodes()) hydrateRoot(container, app)
 else createRoot(container).render(app)

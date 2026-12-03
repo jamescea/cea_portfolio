@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { m, useScroll, useTransform } from 'motion/react'
+import { m, useScroll } from 'motion/react'
 import { education, profile } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
+import { useScrollFx } from './ui/useScrollFx'
 import { Drips, GroovyFlower, Reveal, SectionLabel, Squiggle, Tape } from './ui/graphics'
 
 const HALFTONE = '/images/cutouts/portrait-halftone.webp'
@@ -25,9 +26,9 @@ const approach = [
 export default function About() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const printX = useTransform(scrollYProgress, [0, 1], [-16, 20])
-  const printY = useTransform(scrollYProgress, [0, 1], [-8, 12])
-  const snapY = useTransform(scrollYProgress, [0, 1], [30, -30])
+  const printX = useScrollFx(scrollYProgress, [0, 1], [-16, 20], 12)
+  const printY = useScrollFx(scrollYProgress, [0, 1], [-8, 12], 6)
+  const snapY = useScrollFx(scrollYProgress, [0, 1], [30, -30], 0)
 
   return (
     <section id="about" ref={ref} className="cv-auto paper-grain relative overflow-hidden bg-cream pt-28 pb-24 md:pt-36 md:pb-32" aria-labelledby="about-title">

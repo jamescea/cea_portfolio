@@ -263,3 +263,40 @@
 @utility enter-slide {
   animation: enter-slide 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) backwards;
 }
+
+/* ───────────── Scroll reveals (<Reveal>, see graphics.jsx) ─────────────
+   The hidden state exists ONLY under `html.js`, which index.html sets inline and
+   removes again if the app hasn't started within 4s. So: no JS → everything visible;
+   slow or failed JS → visible after 4s at worst; JS → elements fade/rise in on scroll.
+   Keyframes use `transform` (not the translate/rotate/scale properties), so they
+   compose with Tailwind's own rotate-/translate- utilities instead of fighting them. */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+.js [data-reveal="rise"][data-shown] {
+  animation: reveal-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0s) backwards;
+}
+.js [data-reveal="pop"][data-shown] {
+  animation: reveal-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--reveal-delay, 0s) backwards;
+}
+.js [data-reveal="stamp"][data-shown] {
+  animation: reveal-stamp 0.55s cubic-bezier(0.3, 1.5, 0.6, 1) var(--reveal-delay, 0s) backwards;
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 36px));
+  }
+}
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+@keyframes reveal-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-16deg);
+  }
+}

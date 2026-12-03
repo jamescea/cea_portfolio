@@ -1,9 +1,10 @@
 import { useRef } from 'react'
-import { m, useScroll, useTransform } from 'motion/react'
+import { m, useScroll } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../data/content'
 import manifest from '../data/images.json'
 import Picture from './ui/Picture'
+import { useScrollFx } from './ui/useScrollFx'
 import { GroovyFlower, Marquee, PopButton, SectionLabel, Sparkle, Starburst } from './ui/graphics'
 
 const MASK = '/images/cutouts/profile-mask.webp'
@@ -19,10 +20,10 @@ export const HERO_SIZES = '(min-width: 1024px) 54vh, min(76vw, 335px)'
 export default function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
-  const discY = useTransform(scrollYProgress, [0, 1], ['0%', '26%'])
-  const burstRotate = useTransform(scrollYProgress, [0, 1], [0, 40])
-  const nameX = useTransform(scrollYProgress, [0, 1], ['0%', '-6%'])
+  const photoY = useScrollFx(scrollYProgress, [0, 1], ['0%', '10%'])
+  const discY = useScrollFx(scrollYProgress, [0, 1], ['0%', '26%'])
+  const burstRotate = useScrollFx(scrollYProgress, [0, 1], [0, 40])
+  const nameX = useScrollFx(scrollYProgress, [0, 1], ['0%', '-6%'])
 
   return (
     <section id="top" ref={ref} className="paper-grain relative overflow-hidden bg-mustard pt-16 md:pt-[4.5rem]" aria-labelledby="hero-title">

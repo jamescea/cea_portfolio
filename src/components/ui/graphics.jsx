@@ -1,4 +1,5 @@
-import { m } from 'motion/react'
+import { useRef } from 'react'
+import { useInView } from 'motion/react'
 
 /* ════════════════════════════════════════════════════════════════════
    Original pop-art / psychedelic graphics. All hand-built SVG + CSS —
@@ -169,20 +170,21 @@ export function SectionLabel({ no, children, className = '' }) {
   )
 }
 
-const EASE = [0.2, 0.8, 0.2, 1]
-
-/** Scroll reveal wrapper. Reduced motion is handled globally by MotionConfig. */
-export function Reveal({ children, delay = 0, y = 36, className = '', as = 'div', rotate = 0, ...rest }) {
-  const Comp = m[as]
+/**
+ * Scroll reveal wrapper. The animation itself is CSS ([data-reveal] in index.css):
+ * the hidden starting state only applies under `html.js`, so the prerendered page is
+ * fully visible without JavaScript, and a slow/failed script can't leave it blank.
+ * Variants: rise (default), pop (small overshoot), stamp (slams down like a rubber stamp).
+ * Reduced motion: the global media query makes the animation instant.
+ */
+export function Reveal({ children, delay = 0, y, variant = 'rise', className = '', as: Comp = 'div', style, ...rest }) {
+  const ref = useRef(null)
+  const shown = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const vars = {}
+  if (delay) vars['--reveal-delay'] = `${delay}s`
+  if (y != null) vars['--reveal-y'] = `${y}px`
   return (
-    <Comp
-      className={className}
-      initial={{ opacity: 0, y, rotate: rotate ? rotate - 2 : 0 }}
-      whileInView={{ opacity: 1, y: 0, rotate }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-      {...rest}
-    >
+    <Comp ref={ref} data-reveal={variant} data-shown={shown ? '' : undefined} className={className} style={{ ...vars, ...style }} {...rest}>
       {children}
     </Comp>
   )

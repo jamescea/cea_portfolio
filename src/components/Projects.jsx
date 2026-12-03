@@ -5,7 +5,7 @@ import { Reveal, SectionLabel, Sparkle, Starburst } from './ui/graphics'
 
 function ProjectLinks({ p, tone = 'cream' }) {
   const links = [
-    p.live && { href: p.live, label: 'Live demo', Icon: ExternalLink },
+    p.live && { href: p.live, label: p.liveLabel ?? 'Live demo', Icon: ExternalLink },
     p.github && { href: p.github, label: 'Source code', Icon: Github },
   ].filter(Boolean)
   if (!links.length) return null
@@ -16,12 +16,13 @@ function ProjectLinks({ p, tone = 'cream' }) {
           key={label}
           href={href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 border-[3px] border-ink px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase shadow-print-sm transition-transform hover:-translate-y-0.5 ${
             tone === 'cream' ? 'bg-cream' : 'bg-mustard'
           }`}
         >
           <Icon className="h-4 w-4" aria-hidden="true" /> {label}
+          <span className="sr-only"> — {p.name} (opens in a new tab)</span>
         </a>
       ))}
     </div>
@@ -197,18 +198,15 @@ function GuidED() {
 
             {/* role stamp + document stack */}
             <div className="relative flex flex-col items-center justify-center gap-8 lg:col-span-5">
-              <m.div
-                initial={{ scale: 2.2, opacity: 0, rotate: -24 }}
-                whileInView={{ scale: 1, opacity: 1, rotate: -8 }}
-                viewport={{ once: true, margin: '-15%' }}
-                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-                className="z-[2] border-4 border-red-ink px-4 py-2 text-center text-red-ink mix-blend-multiply"
+              <Reveal
+                variant="stamp"
+                className="z-[2] -rotate-[8deg] border-4 border-red-ink px-4 py-2 text-center text-red-ink mix-blend-multiply"
                 style={{ outline: '2px solid var(--color-red-ink)', outlineOffset: '3px' }}
               >
                 <p className="font-mono text-[0.65rem] font-bold tracking-[0.3em] uppercase">My role</p>
                 <p className="font-display text-2xl leading-tight tracking-wide uppercase sm:text-3xl">Documenter</p>
                 <p className="font-display text-2xl leading-tight tracking-wide uppercase sm:text-3xl">System Analyst</p>
-              </m.div>
+              </Reveal>
 
               {p.screenshot ? (
                 <img src={p.screenshot} alt="GuidED system screenshot" loading="lazy" className="w-full border-[3px] border-ink shadow-print" />
@@ -243,12 +241,11 @@ function GuidED() {
             <h4 className="font-display text-2xl tracking-wide uppercase">What I was responsible for</h4>
             <ol className="mt-6 grid gap-6 md:grid-cols-5 md:gap-3">
               {p.responsibilities.map((r, i) => (
-                <m.li
+                <Reveal
+                  as="li"
                   key={r.step}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-10%' }}
-                  transition={{ delay: i * 0.09, duration: 0.5 }}
+                  y={18}
+                  delay={i * 0.09}
                   className="relative flex gap-4 md:flex-col md:gap-3"
                 >
                   <div className="flex items-center md:w-full">
@@ -264,7 +261,7 @@ function GuidED() {
                     <p className="font-display text-lg tracking-wide uppercase">{r.step}</p>
                     <p className="mt-1 text-sm leading-snug text-ink-soft">{r.body}</p>
                   </div>
-                </m.li>
+                </Reveal>
               ))}
             </ol>
           </div>

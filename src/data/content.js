@@ -51,8 +51,8 @@ export const projects = {
       { title: 'Activity feed', body: 'Recent activities logged so nothing slips through.' },
     ],
     screenshot: null, // e.g. '/images/projects/taskflow.webp'
-    github: null,
-    live: null,
+    github: null, // no public repo yet
+    live: 'https://taskflow-frontend-kappa-vert.vercel.app/',
   },
   guided: {
     issue: '02',
@@ -72,8 +72,9 @@ export const projects = {
       { step: 'Revisions', body: 'Coordinated revisions based on adviser and panel feedback.' },
     ],
     screenshot: null, // e.g. '/images/projects/guided.webp'
-    github: null,
-    live: null,
+    github: null, // no public repo
+    live: 'https://www.guided-olhrs.com/',
+    liveLabel: 'Live site',
   },
 }
 

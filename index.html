@@ -40,10 +40,17 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <script>
-      // Off-screen sections skip layout until needed (content-visibility, see index.css).
-      // Before any in-page jump, lay the whole page out so the landing spot is exact.
       (function (d) {
-        var full = function () { d.documentElement.classList.add('cv-off') }
+        // Scroll reveals only hide content once JavaScript is confirmed (`.js`, see index.css).
+        // If the app hasn't started within 4s (slow or failed script), drop the class so the
+        // page is never left blank: it simply shows without the reveal animations.
+        var root = d.documentElement
+        root.classList.add('js')
+        setTimeout(function () { if (!window.__appStarted) root.classList.remove('js') }, 4000)
+
+        // Off-screen sections skip layout until needed (content-visibility, see index.css).
+        // Before any in-page jump, lay the whole page out so the landing spot is exact.
+        var full = function () { root.classList.add('cv-off') }
         if (location.hash) full()
         d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) full() }, true)
       })(document)
@@ -62,7 +69,6 @@
     </script>
   </head>
   <body>
-    <noscript><p style="padding:2rem;font-family:sans-serif">James Cea — Web &amp; Mobile Developer. Email: <a href="mailto:jamesvcea@gmail.com">jamesvcea@gmail.com</a></p></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

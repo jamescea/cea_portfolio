@@ -1,9 +1,14 @@
+import { useEffect, useState } from 'react'
 import { ArrowUp, Github, Linkedin } from 'lucide-react'
 import { profile } from '../data/content'
 import { Sparkle } from './ui/graphics'
 
+/* global __BUILD_YEAR__ */
 export default function Footer() {
-  const year = new Date().getFullYear()
+  // Prerendered with the build year (identical on server and client, so no hydration
+  // mismatch), then corrected to the visitor's current year once the page is live.
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
   const toTop = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
@@ -34,12 +39,12 @@ export default function Footer() {
           </p>
           <ul className="flex gap-3">
             <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 border-2 border-cream/40 px-3 py-2 transition-colors hover:border-mustard hover:text-mustard">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border-2 border-cream/40 px-3 py-2 transition-colors hover:border-mustard hover:text-mustard">
                 <Github className="h-4 w-4" aria-hidden="true" /> GitHub<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 border-2 border-cream/40 px-3 py-2 transition-colors hover:border-mustard hover:text-mustard">
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border-2 border-cream/40 px-3 py-2 transition-colors hover:border-mustard hover:text-mustard">
                 <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
