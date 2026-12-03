@@ -1,0 +1,76 @@
+{
+ "profile": {
+  "folder": "cutouts",
+  "widths": [
+   400,
+   600,
+   800,
+   1025
+  ],
+  "w": 1025,
+  "h": 2340
+ },
+ "portrait": {
+  "folder": "cutouts",
+  "widths": [
+   480,
+   700,
+   1000,
+   1300
+  ],
+  "w": 1903,
+  "h": 1672
+ },
+ "fullbody": {
+  "folder": "cutouts",
+  "widths": [
+   320,
+   460,
+   700
+  ],
+  "w": 851,
+  "h": 2401
+ },
+ "portrait-halftone": {
+  "w": 1000,
+  "h": 879
+ },
+ "stage-host": {
+  "folder": "photos",
+  "widths": [
+   480,
+   720,
+   1100
+  ],
+  "w": 1984,
+  "h": 2618
+ },
+ "event-suit": {
+  "folder": "photos",
+  "widths": [
+   420,
+   800
+  ],
+  "w": 1667,
+  "h": 1686
+ },
+ "lab-session": {
+  "folder": "photos",
+  "widths": [
+   400,
+   640,
+   1000
+  ],
+  "w": 2162,
+  "h": 1737
+ },
+ "nu-moa-campus": {
+  "folder": "photos",
+  "widths": [
+   400,
+   765
+  ],
+  "w": 765,
+  "h": 306
+ }
+}

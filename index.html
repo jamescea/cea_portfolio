@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>James Cea — Web &amp; Mobile Developer | Portfolio</title>
+    <meta
+      name="description"
+      content="James Howard Villaroza Cea — BSIT student at National University – Mall of Asia specializing in Mobile and Web Applications. Building web and mobile apps with React, Node.js, Express and MongoDB."
+    />
+    <meta name="author" content="James Howard Villaroza Cea" />
+    <meta name="theme-color" content="#F2B632" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="James Cea" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="James Cea — Code. Create. Experiment." />
+    <meta property="og:title" content="James Cea — Code. Create. Experiment." />
+    <meta
+      property="og:description"
+      content="Portfolio of James Cea, a BSIT student and web & mobile developer from Metro Manila, Philippines."
+    />
+    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="James Cea — Code. Create. Experiment." />
+    <meta name="twitter:image" content="/images/og-image.jpg" />
+
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/images/cutouts/profile-400.avif 400w, /images/cutouts/profile-600.avif 600w, /images/cutouts/profile-800.avif 800w, /images/cutouts/profile-1025.avif 1025w"
+      imagesizes="(min-width: 1024px) 54vh, min(76vw, 335px)"
+      fetchpriority="high"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script>
+      // Off-screen sections skip layout until needed (content-visibility, see index.css).
+      // Before any in-page jump, lay the whole page out so the landing spot is exact.
+      (function (d) {
+        var full = function () { d.documentElement.classList.add('cv-off') }
+        if (location.hash) full()
+        d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) full() }, true)
+      })(document)
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "James Howard Villaroza Cea",
+        "alternateName": "James Cea",
+        "jobTitle": "Web & Mobile Developer (BSIT Student)",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "National University – Mall of Asia" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Pateros", "addressRegion": "Metro Manila", "addressCountry": "PH" },
+        "sameAs": ["https://www.linkedin.com/in/james-howard-cea-094a79442", "https://github.com/jamescea"]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript><p style="padding:2rem;font-family:sans-serif">James Cea — Web &amp; Mobile Developer. Email: <a href="mailto:jamesvcea@gmail.com">jamesvcea@gmail.com</a></p></noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

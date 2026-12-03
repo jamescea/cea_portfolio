@@ -1,0 +1,105 @@
+// Single source of truth for portfolio content.
+// Everything here comes from James's resume — edit here, not in components.
+
+export const profile = {
+  fullName: 'James Howard Villaroza Cea',
+  displayName: 'James Cea',
+  firstName: 'James',
+  role: 'Web & Mobile Developer',
+  location: 'Pateros, Metro Manila, Philippines',
+  email: 'jamesvcea@gmail.com',
+  phone: '+63 998 287 2785',
+  phoneHref: 'tel:+639982872785',
+  linkedin: 'https://www.linkedin.com/in/james-howard-cea-094a79442',
+  github: 'https://github.com/jamescea',
+}
+
+export const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'work', label: 'Work' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'contact', label: 'Contact' },
+]
+
+export const skillGroups = [
+  { key: 'programming', title: 'Programming', items: ['JavaScript', 'Python'], tone: 'red' },
+  { key: 'frontend', title: 'Frontend', items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS'], tone: 'mustard' },
+  { key: 'backend', title: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs'], tone: 'cobalt' },
+  { key: 'database', title: 'Database', items: ['MongoDB'], tone: 'orange' },
+  { key: 'mobile', title: 'Mobile', items: ['React Native', 'Flutter'], tone: 'red' },
+  { key: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Visual Studio Code'], tone: 'cream' },
+  { key: 'deployment', title: 'Deployment', items: ['Vercel'], tone: 'cobalt' },
+]
+
+// Links: set `github` / `live` / `screenshot` to a real value when available.
+// Nothing is rendered for a link that is null, so nothing fake ever shows.
+export const projects = {
+  taskflow: {
+    issue: '01',
+    name: 'TaskFlow',
+    kicker: 'Task Management Web System',
+    date: 'October 2026',
+    role: 'Full-Stack Developer',
+    description:
+      'A task management web application that helps users organize tasks, manage deadlines, track progress and keep an eye on recent activity — all from one dashboard.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    features: [
+      { title: 'User authentication', body: 'Sign-up and sign-in so each user’s tasks stay their own.' },
+      { title: 'Task CRUD', body: 'Create, view, edit and delete tasks without friction.' },
+      { title: 'Progress dashboard', body: 'Progress, completion status and upcoming deadlines at a glance.' },
+      { title: 'Activity feed', body: 'Recent activities logged so nothing slips through.' },
+    ],
+    screenshot: null, // e.g. '/images/projects/taskflow.webp'
+    github: null,
+    live: null,
+  },
+  guided: {
+    issue: '02',
+    name: 'GuidED',
+    kicker:
+      'Student Discipline Management System with Incident Reporting and AI-Assisted Behavioral Risk Prediction',
+    date: 'March 2026 – October 2026',
+    role: 'Documenter | System Analyst',
+    description:
+      'A capstone system that helps schools record incidents, manage student discipline cases and flag behavioral risk early with AI assistance. My part: making sure what got built matched what was specified — and proving it through testing.',
+    tech: ['React', 'React Native', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Gemini API'],
+    responsibilities: [
+      { step: 'Requirements', body: 'Documented the system requirements.' },
+      { step: 'Specifications', body: 'Prepared functional specifications and acceptance criteria.' },
+      { step: 'Testing', body: 'Tested system functionality against the requirements to find defects.' },
+      { step: 'Findings', body: 'Documented testing findings and inconsistencies.' },
+      { step: 'Revisions', body: 'Coordinated revisions based on adviser and panel feedback.' },
+    ],
+    screenshot: null, // e.g. '/images/projects/guided.webp'
+    github: null,
+    live: null,
+  },
+}
+
+export const education = {
+  school: 'National University – Mall of Asia',
+  degree: 'Bachelor of Science in Information Technology',
+  specialization: 'Mobile and Web Applications',
+  years: '2023 – 2027',
+}
+
+export const leadership = {
+  org: 'Junior Philippine Computer Society (JPCS) – NU MOA',
+  role: 'Chapter Representative',
+  years: '2023 – 2025',
+  place: 'Pasay, Metro Manila, Philippines',
+  points: [
+    'Represented fellow IT students in organization-related activities.',
+    'Supported the coordination of student activities.',
+    'Participated in chapter events and initiatives.',
+  ],
+}
+
+export const timeline = [
+  { year: '2023', title: 'Started BSIT at NU – Mall of Asia', note: 'Specializing in Mobile & Web Applications.' },
+  { year: '2023', title: 'JPCS Chapter Representative', note: 'Representing fellow IT students through 2025.' },
+  { year: '2026', title: 'GuidED capstone', note: 'Documenter & System Analyst, March – October.' },
+  { year: '2026', title: 'Shipped TaskFlow', note: 'Full-stack task management app, October.' },
+  { year: '2027', title: 'Expected graduation', note: 'BSIT-MWA, Class of 2027.' },
+]
