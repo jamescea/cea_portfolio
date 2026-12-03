@@ -10,9 +10,3 @@ source-images/flozad/
 
 *.log
 .DS_Store
-
-# FLOZAD photos still waiting on consent (needsConsent: true in src/data/images.json).
-# Kept out of git as well as out of the deploy; delete a line once that photo is cleared.
-public/images/photos/flozad/flozad-lunch-*
-public/images/photos/flozad/leannies-pos-*
-public/images/photos/flozad/flozad-crew-*

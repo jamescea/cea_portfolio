@@ -170,13 +170,14 @@ FLOZAD = [
          # The crop also leaves out a colleague sitting at the right edge.
          redact=[[(0, 0.093), (0.549, 0.088), (0.549, 0.455), (0, 0.461)],
                  [(0.549, 0.143), (0.594, 0.141), (0.664, 0.312), (0.549, 0.347)]]),
-    dict(name="flozad-lunch", src="IMG_2073", box=(0, 0, 1, 0.9), widths=[480, 800, 1200], consent=True),
+    # Lunch, POS and group photos show other people; everyone in them agreed (December 2026).
+    dict(name="flozad-lunch", src="IMG_2073", box=(0, 0, 1, 0.9), widths=[480, 800, 1200], consent=False),
     # Leannie's
     dict(name="leannies-storefront", src="IMG_2077", box=(0, 0.1, 1, 0.86), widths=[480, 800, 1200], consent=False),
     dict(name="leannies-display-error", src="IMG_2080", box=(0, 0.1, 1, 0.9), widths=[360, 600, 900], consent=False,
          # Keep the "Webpage not available" heading; print over the address + error lines under it.
          redact=[[(0.168, 0.2635), (0.80, 0.2615), (0.80, 0.318), (0.168, 0.320)]]),
-    dict(name="leannies-pos", src="IMG_2086", box=(0, 0.06, 1, 1), widths=[360, 600, 900], consent=True,
+    dict(name="leannies-pos", src="IMG_2086", box=(0, 0.06, 1, 1), widths=[360, 600, 900], consent=False,
          redact=[[(0.515, 0.495), (0.955, 0.548), (0.955, 0.748), (0.505, 0.680)],   # POS terminal
                  [(0.878, 0.762), (0.988, 0.762), (0.988, 0.948), (0.878, 0.948)],   # phone on the counter
                  [(0.262, 0.122), (0.588, 0.116), (0.588, 0.336), (0.262, 0.330)]]), # CCTV monitor
@@ -184,7 +185,7 @@ FLOZAD = [
     # (cropped at 0.8: passers-by and a licence plate are further right)
     dict(name="leannies-kiosk-thumbs", src="IMG_2089", flip=True, widths=[360, 600, 900], consent=False),
     # Group
-    dict(name="flozad-crew", src="IMG_2083", flip=True, widths=[640, 1000, 1400], consent=True),
+    dict(name="flozad-crew", src="IMG_2083", flip=True, widths=[640, 1000, 1400], consent=False),
 ]
 
 

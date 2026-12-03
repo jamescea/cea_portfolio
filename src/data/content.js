@@ -140,8 +140,7 @@ export const experience = {
       alt: 'James’s laptop on his desk at the office, a Figma file open on it. The screen is printed over in halftone dots so nothing on it can be read.',
       position: '50% 28%',
     },
-    // needsConsent: other people at the table
-    lunch: { name: 'flozad-lunch', alt: 'Lunch at the office: boxed spaghetti and burger steak on the shared table, laptops behind', position: '50% 60%' },
+    lunch: { name: 'flozad-lunch', alt: 'Lunch at the office: boxed spaghetti and burger steak on the shared table, laptops behind', position: '50% 55%' },
     storefront: {
       name: 'leannies-storefront',
       alt: 'Leannie’s drive-up booth: a green order window under the Leannie’s sign, with menu boards along the drive-up lane',
@@ -152,7 +151,6 @@ export const experience = {
       alt: 'The customer display, a small screen set into a green kiosk, showing “Webpage not available”. The address and error lines under it are printed over in halftone.',
       position: '50% 18%',
     },
-    // needsConsent: the cashier at the terminal
     investigation: {
       name: 'leannies-pos',
       alt: 'An order being rung up on the POS terminal inside the booth. The terminal, phone and CCTV screens are printed over in halftone.',
@@ -161,7 +159,6 @@ export const experience = {
     // The result panel's photo follows caseFile.resolved: checking the display while it's open, thumbs-up once fixed.
     result: { name: 'leannies-kiosk-check', alt: 'James leaning in to check the customer display on the green Leannie’s kiosk by the drive-up lane', position: '35% 38%' },
     resultFixed: { name: 'leannies-kiosk-thumbs', alt: 'James smiling with a thumbs-up beside the Leannie’s kiosk', position: '50% 40%' },
-    // needsConsent: two other people in the selfie
     crew: { name: 'flozad-crew', alt: 'Group selfie of James and two others in front of the Leannie’s storefront', position: '50% 45%' },
   },
 }

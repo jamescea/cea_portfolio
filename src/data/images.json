@@ -107,7 +107,7 @@
   "w": 3024,
   "h": 3628,
   "source": "IMG_2073",
-  "needsConsent": true
+  "needsConsent": false
  },
  "leannies-storefront": {
   "folder": "photos/flozad",
@@ -143,7 +143,7 @@
   "w": 4284,
   "h": 5370,
   "source": "IMG_2086",
-  "needsConsent": true
+  "needsConsent": false
  },
  "leannies-kiosk-check": {
   "folder": "photos/flozad",
@@ -179,6 +179,6 @@
   "w": 4032,
   "h": 3024,
   "source": "IMG_2083",
-  "needsConsent": true
+  "needsConsent": false
  }
 }

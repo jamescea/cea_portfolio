@@ -26,15 +26,15 @@ Backgrounds were removed locally with BiRefNet-portrait. Hair edges were then cl
 | --- | --- | --- | --- | --- |
 | `flozad-thumbs-up` | IMG_2074 | Opener | | not needed |
 | `flozad-desk` | IMG_2067 | SamaOne desk | both laptop screens halftoned; cropped to leave out a colleague | not needed |
-| `flozad-lunch` | IMG_2073 | "Meanwhile… lunch." | | **needed** |
+| `flozad-lunch` | IMG_2073 | "Meanwhile… lunch." | | given |
 | `leannies-storefront` | IMG_2077 | "Meanwhile, at the counter…" | | not needed |
 | `leannies-display-error` | IMG_2080 | Case file 1 · Problem | address + error lines halftoned | not needed |
-| `leannies-pos` | IMG_2086 | Case file 2 · Investigation | POS, phone and CCTV screens halftoned | **needed** |
+| `leannies-pos` | IMG_2086 | Case file 2 · Investigation | POS, phone and CCTV screens halftoned | given |
 | `leannies-kiosk-check` | IMG_4525 | Case file 4 · Result (open) | cropped to leave out passers-by and a licence plate | not needed |
 | `leannies-kiosk-thumbs` | IMG_2089 | Case file 4 · Result (once `resolved: true`) | selfie un-mirrored | not needed |
-| `flozad-crew` | IMG_2083 | "On site at Leannie's." | selfie un-mirrored | **needed** |
+| `flozad-crew` | IMG_2083 | "On site at Leannie's." | selfie un-mirrored | given |
 
-**Consent.** A photo with anyone besides James has `"needsConsent": true` in `src/data/images.json`. It isn't rendered, and the build deletes its files from `dist/`, so it isn't deployed either. Its files are git-ignored too (see `.gitignore`). Once the people in it say yes, change it to `false`, delete its line in `.gitignore`, and rebuild. Re-running the export keeps whatever `images.json` says.
+**Consent.** Everyone in the current photos has agreed to be on the site. If you add a new photo with anyone besides James, give it `consent=True` in the `FLOZAD` list: it is then written with `"needsConsent": true` in `src/data/images.json`, isn't rendered, and the build deletes its files from `dist/`. Add its files to `.gitignore` too until it's cleared. Once the people in it say yes, set it to `false`, remove the `.gitignore` line and rebuild. Re-running the export keeps whatever `images.json` says.
 
 Not exported: IMG_1819/1820 (signed document), IMG_1815/1816/2063 (filler) and the rest of the set (similar shots of the same scenes). Add one by giving it an entry in the `FLOZAD` list.
 

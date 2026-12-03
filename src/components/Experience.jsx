@@ -82,7 +82,7 @@ function StoryHeader({ story }) {
         <p className="font-mono text-xs font-bold tracking-[0.25em] text-red-ink uppercase">Part {story.part}</p>
         <h3 className="mt-1 font-display text-[clamp(2.6rem,7vw,4.6rem)] leading-[0.88] uppercase">{story.name}</h3>
       </div>
-      <p className="max-w-md font-serif text-lg leading-snug italic sm:text-right sm:text-xl">{story.kicker}</p>
+      <p className="max-w-md font-serif text-lg leading-snug italic sm:text-xl lg:text-right">{story.kicker}</p>
     </div>
   )
 }
@@ -200,7 +200,8 @@ export default function Experience() {
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">{s.registration}</p>
           </Panel>
 
-          <Panel delay={0.08} className="shade flex flex-col md:col-span-7 md:row-span-2">
+          {/* With the lunch photo, desk + lunch form their own row; without it, My part runs down beside the desk */}
+          <Panel delay={0.08} className={`shade flex flex-col md:col-span-7 ${lunch ? '' : 'md:row-span-2'}`}>
             <div className="border-b-[3px] border-ink bg-ink px-6 py-5 text-cream sm:px-7">
               <Caption tone="cream">My part</Caption>
               <p className="mt-3 font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-[0.95] uppercase">{s.build}</p>
@@ -233,8 +234,8 @@ export default function Experience() {
             </Panel>
           )}
           {lunch && (
-            <Panel className="aspect-[4/3] md:col-span-12 md:aspect-[21/8]">
-              <PanelPhoto slot="lunch" sizes="(min-width: 1280px) 1216px, 94vw" />
+            <Panel delay={0.08} className="aspect-[4/3] md:col-span-7 md:aspect-auto md:min-h-[320px]">
+              <PanelPhoto slot="lunch" sizes="(min-width: 1280px) 700px, (min-width: 768px) 58vw, 92vw" />
               <Caption className="absolute top-3 left-3">{s.lunchCaption}</Caption>
             </Panel>
           )}
@@ -345,7 +346,7 @@ export default function Experience() {
         </div>
 
         {crew && (
-          <Panel className="mt-12 aspect-[16/9]">
+          <Panel className="mt-12 aspect-[4/3] sm:aspect-[16/9]">
             <PanelPhoto slot="crew" sizes="(min-width: 1280px) 1216px, 94vw" />
             <Caption className="absolute top-3 left-3">{experience.crewCaption}</Caption>
           </Panel>
